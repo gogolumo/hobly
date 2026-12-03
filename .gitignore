@@ -8,3 +8,5 @@ playwright-report/
 *.tsbuildinfo
 .venv-docs/
 .DS_Store
+ios/Hobly/Hobly.xcodeproj/xcuserdata/
+ios/Hobly/Hobly.xcodeproj/project.xcworkspace/xcuserdata/
