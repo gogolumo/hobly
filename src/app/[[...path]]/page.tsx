@@ -11,17 +11,17 @@ const titles: Record<string, string> = {
   activities: "Your First-Try Card",
   bundles: "Discovery Bundles",
   crews: "Find your crew",
-  checkout: "Your next adventure",
+  checkout: "Checkout",
   bookings: "My bookings",
   favorites: "Saved hobbies",
   login: "Welcome back",
-  register: "Hello, curious you",
+  register: "Create your account",
   profile: "Your little corner",
   providers: "For providers",
   provider: "Provider dashboard",
   admin: "Community moderation",
   about: "Our story",
-  help: "A little help",
+  help: "Help & FAQs",
   privacy: "Privacy",
   terms: "Demo terms",
   contact: "Get in touch",
@@ -32,7 +32,7 @@ export async function generateMetadata({
   params: Promise<{ path?: string[] }>;
 }) {
   const { path = [] } = await params;
-  return path[0] ? { title: titles[path[0]] || "A little wrong turn" } : {};
+  return path[0] ? { title: titles[path[0]] || "Explore Hobly" } : {};
 }
 export const dynamic = "force-dynamic";
 export default async function Page({

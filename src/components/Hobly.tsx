@@ -66,6 +66,21 @@ const AppContext = createContext<Context>(null!);
 export const useApp = () => useContext(AppContext);
 const asset = (name: string) =>
   "/assets/" + name + (name === "hero" ? ".avif" : ".webp");
+const activityImageAlt = (activity: Activity) =>
+  ({
+    pottery: "Hands shaping clay on a pottery wheel",
+    dance: "Dancers practising contemporary movement in a studio",
+    pasta: "Hands rolling fresh pasta dough beside a pasta machine",
+    painting: "Colourful paintbrushes coated with paint",
+    crochet: "Hands crocheting with yarn and a hook",
+    guitar: "Hands playing an acoustic guitar",
+    yoga: "Person practising yoga outdoors",
+    walk: "Woodland path for a nature walk",
+    photography: "Camera beside printed photographs",
+    bouldering: "People bouldering on low indoor climbing walls",
+    coding: "People working together at a laptop",
+    boardgames: "Board game pieces on a table",
+  })[activity.id] || `${activity.hobby} activity photo`;
 function Arrow({
   diagonal = false,
   size = 18,
@@ -282,7 +297,7 @@ export default function Hobly({ initial }: { initial: AppState }) {
       )}
       {drawer && (
         <Modal
-          title="Your next adventures"
+          title="Your bag"
           className="cart-modal"
           onClose={() => setDrawer(false)}
         >
@@ -307,7 +322,7 @@ export default function Hobly({ initial }: { initial: AppState }) {
           ) : (
             <Empty
               icon={<ShoppingBag />}
-              title="A little room for curiosity."
+              title="Your bag is empty."
               text="Find a first try you’re excited about, or pick three with a Discovery Bundle."
               href="/discover"
               cta="Find your first hobby"
@@ -377,7 +392,7 @@ function Header({ hero = false }: { hero?: boolean }) {
       </header>
       {panel === "search" && (
         <Modal
-          title="What are you curious about?"
+          title="Search activities"
           className="search-modal"
           onClose={() => setPanel(null)}
         >
@@ -396,7 +411,7 @@ function Header({ hero = false }: { hero?: boolean }) {
               autoFocus
               type="search"
               name="q"
-              placeholder="Pottery, pasta, your next big thing…"
+              placeholder="Search activities"
               aria-label="Search activities"
             />
             <button
@@ -407,7 +422,7 @@ function Header({ hero = false }: { hero?: boolean }) {
               <Arrow />
             </button>
           </form>
-          <p className="muted">A little inspiration</p>
+          <p className="muted">Browse by category</p>
           <div className="chip-row">
             {categories.slice(0, 6).map((c) => (
               <Link
@@ -424,7 +439,7 @@ function Header({ hero = false }: { hero?: boolean }) {
       )}
       {panel === "menu" && (
         <Modal
-          title="A world of little possibilities."
+          title="Explore Hobly"
           className="menu-modal"
           onClose={() => setPanel(null)}
         >
@@ -478,7 +493,7 @@ function Home() {
         <Torus />
         <div className="hero-copy">
           <span className="hero-kicker">
-            <span /> A LITTLE CURIOUS? YOU’RE IN THE RIGHT PLACE.
+            <span /> BEGINNER-FRIENDLY ACTIVITIES IN ANTWERP
           </span>
           <h1>
             Turn curiosity
@@ -499,7 +514,7 @@ function Home() {
           </div>
         </div>
         <div className="hero-location">
-          <MapPin size={14} /> Little adventures. Right here in Antwerp.
+          <MapPin size={14} /> Antwerp, Belgium
         </div>
       </section>
       <HomeSections />
@@ -523,7 +538,7 @@ function Home() {
         <div>
           <Heart />
           <span>
-            A little company.
+            Good company.
             <br />
             <strong>A lot in common.</strong>
           </span>
@@ -551,7 +566,7 @@ function Home() {
           {[
             [
               "01",
-              "Follow your curiosity",
+              "Choose a hobby",
               "Find a beginner-friendly experience that makes you think “why not?”",
               Compass,
             ],
@@ -564,7 +579,7 @@ function Home() {
             [
               "03",
               "Show up as yourself",
-              "Come solo or meet an 18+ crew. No experience needed. Just a little curiosity.",
+              "Come solo or meet an 18+ crew. No experience needed.",
               Sparkles,
             ],
           ].map(([n, title, text, Icon]) => {
@@ -586,7 +601,7 @@ function Home() {
         <div>
           <span className="eyebrow">LESS SCROLLING. MORE DOING.</span>
           <h2>What will you try next?</h2>
-          <p>Good things begin with a little “why not”.</p>
+          <p>Start with something you want to try.</p>
         </div>
         <ButtonLink href="/discover" variant="cream">
           Find your first try <Arrow />
@@ -675,8 +690,9 @@ function Footer() {
             <Brand />
           </Link>
           <p>
-            A little curiosity.
-            <br />A whole lot of possibility.
+            Good hobbies start here.
+            <br />
+            Try one in Antwerp.
           </p>
           <span className="location-label">
             <MapPin size={13} /> Made for Antwerp, Belgium
@@ -690,7 +706,7 @@ function Footer() {
             <Link href="/crews">Find a crew · 18+</Link>
           </div>
           <div>
-            <strong>A little about us</strong>
+            <strong>About Hobly</strong>
             <Link href="/about">Our story</Link>
             <Link href="/providers">For providers</Link>
             <Link href="/contact">Get in touch</Link>
@@ -704,7 +720,7 @@ function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Hobly. Stay curious.</span>
+        <span>© {new Date().getFullYear()} Hobly.</span>
         <span className="demo-label">
           LOCAL DEMO · No real payments or partners
         </span>
@@ -774,7 +790,7 @@ function ActivityCard({ activity: a }: { activity: Activity }) {
       <Link href={"/activities/" + a.slug} className="activity-image">
         <img
           src={asset(a.image)}
-          alt={a.hobby + " experience"}
+          alt={activityImageAlt(a)}
           width={600}
           height={400}
           loading="lazy"
@@ -879,15 +895,13 @@ function Discover({
   return (
     <div className="page-wrap discover-page">
       <PageIntro
-        eyebrow={
-          favorites ? "THE ONES THAT CAUGHT YOUR EYE" : "A LITTLE CURIOUS?"
-        }
+        eyebrow={favorites ? "SAVED ACTIVITIES" : "EXPLORE HOBBIES"}
         title={
           favorites
-            ? "Your saved little possibilities."
+            ? "Your saved activities."
             : cat
               ? categories.find((c) => c.id === cat)?.name || "Explore hobbies."
-              : "Find your next little thing."
+              : "Explore hobbies."
         }
         description={
           favorites
@@ -914,7 +928,7 @@ function Discover({
             name="q"
             defaultValue={q}
             key={q}
-            placeholder="A little pottery? A little pasta?"
+            placeholder="Search activities"
           />
           <button className="text-button" type="submit">
             Search <Arrow size={16} />
@@ -932,18 +946,17 @@ function Discover({
         </button>
       </div>
       <div className="filter-categories">
-        {[
-          ["", "All possibilities"],
-          ...categories.map((c) => [c.id, c.name]),
-        ].map(([id, name]) => (
-          <Link
-            className={"chip " + (cat === id ? "selected" : "")}
-            key={id}
-            href={id ? "/discover/" + id : "/discover"}
-          >
-            {name}
-          </Link>
-        ))}
+        {[["", "All hobbies"], ...categories.map((c) => [c.id, c.name])].map(
+          ([id, name]) => (
+            <Link
+              className={"chip " + (cat === id ? "selected" : "")}
+              key={id}
+              href={id ? "/discover/" + id : "/discover"}
+            >
+              {name}
+            </Link>
+          ),
+        )}
       </div>
       {filters && (
         <div className="filters-panel">
@@ -1011,7 +1024,7 @@ function Discover({
       )}
       <div className="results-heading">
         <span>
-          <strong>{items.length}</strong> little possibilities
+          <strong>{items.length}</strong> activities
           {q && <> for “{q}”</>}
         </span>
         <span className="subtle-note">
@@ -1027,9 +1040,7 @@ function Discover({
       ) : (
         <Empty
           title={
-            favorites
-              ? "Your curiosity collection starts here."
-              : "Something else to be curious about?"
+            favorites ? "No saved activities yet." : "No matching activities."
           }
           text={
             favorites
@@ -1079,7 +1090,7 @@ function ActivityPage({ slug }: { slug: string }) {
       : [...cart.items, { activityId: a.id, sessionId: session }];
     setCart({ kind: "single", items });
     setAdded(true);
-    notify("A little adventure added to your bag.");
+    notify("Activity added to your bag.");
   }
   return (
     <div className="page-wrap activity-page">
@@ -1092,7 +1103,7 @@ function ActivityPage({ slug }: { slug: string }) {
           <div className="activity-hero-photo">
             <img
               src={asset(a.image)}
-              alt={a.hobby + " beginner experience"}
+              alt={activityImageAlt(a)}
               width={1200}
               height={800}
               fetchPriority="high"
@@ -1134,7 +1145,7 @@ function ActivityPage({ slug }: { slug: string }) {
             <div>
               <Clock />
               <strong>{a.duration} minutes</strong>
-              <span>Time to get a little lost in it</span>
+              <span>Session length</span>
             </div>
             <div>
               <Users />
@@ -1148,12 +1159,12 @@ function ActivityPage({ slug }: { slug: string }) {
             </div>
           </div>
           <section className="activity-description">
-            <h2>A little of what to expect.</h2>
+            <h2>What to expect</h2>
             <p>{a.description}</p>
             <p>
               There’s no pressure to be good at it. Your host will guide you
               through the basics in a small group, so you can enjoy the process
-              and see where your curiosity takes you.
+              and try the activity at your own pace.
             </p>
           </section>
           <section className="first-try-card">
@@ -1228,7 +1239,7 @@ function ActivityPage({ slug }: { slug: string }) {
             </a>
           </section>
           <section className="cancellation">
-            <h3>A little flexibility.</h3>
+            <h3>Free cancellation</h3>
             <p>
               Cancel your demo booking up to 24 hours before the first session.
               Your place goes back to the group immediately. No money changes
@@ -1237,12 +1248,12 @@ function ActivityPage({ slug }: { slug: string }) {
           </section>
         </div>
         <aside className="booking-panel">
-          <span className="eyebrow">YOUR FIRST LITTLE STEP</span>
+          <span className="eyebrow">BOOK A SESSION</span>
           <div className="price-line">
             <strong>{money(a.price)}</strong>
             <span>/ first try</span>
           </div>
-          <p>One session. No membership. All curiosity.</p>
+          <p>One session. No membership.</p>
           <div className="panel-divider" />
           <label htmlFor="session">Pick your moment</label>
           <div className="session-options">
@@ -1308,7 +1319,7 @@ function ActivityPage({ slug }: { slug: string }) {
           <div className="bundle-upsell">
             <Package size={23} />
             <div>
-              <strong>A little more curious?</strong>
+              <strong>Want to try three?</strong>
               <Link href="/bundles/build">
                 Try 3 hobbies for €39.99 <Arrow size={14} />
               </Link>
@@ -1318,7 +1329,7 @@ function ActivityPage({ slug }: { slug: string }) {
       </div>
       <section className="related-section">
         <div className="section-heading">
-          <h2>A little more inspiration.</h2>
+          <h2>You might also like</h2>
           <Link className="text-link" href="/discover">
             Keep exploring <Arrow />
           </Link>
@@ -1339,15 +1350,15 @@ function Bundles() {
   return (
     <div className="page-wrap bundles-page">
       <PageIntro
-        eyebrow="ONE CURIOUS YOU. SO MANY POSSIBILITIES."
-        title="A little bit of everything."
+        eyebrow="THREE HOBBIES, ONE BUNDLE"
+        title="Choose a hobby. Then two more."
         description="Some things are too good to try just once. Pick three different hobbies and discover what feels like you."
       />
       <div className="bundle-offer-grid">
         {(["discovery", "extended"] as const).map((kind, i) => (
           <div className={"bundle-offer " + kind} key={kind}>
             <span className="offer-tag">
-              {i ? "GO A LITTLE DEEPER" : "START SOMETHING GOOD"}
+              {i ? "TWO SESSIONS EACH" : "ONE SESSION EACH"}
             </span>
             <div className="offer-art">
               <img
@@ -1360,7 +1371,7 @@ function Bundles() {
             <h2>{i ? "Extended Discovery" : "Discovery Bundle"}</h2>
             <p>
               {i
-                ? "Three hobbies. Two sessions of each. A little more time to fall in love."
+                ? "Three hobbies. Two sessions of each. More time to practise what you enjoy."
                 : "Three different hobbies. One first try of each. Your next favourite thing could be anything."}
             </p>
             <div className="offer-price">
@@ -1394,9 +1405,8 @@ function Bundles() {
       <div className="friendly-note">
         <Sparkles />
         <p>
-          Your bundle is a collection of real experiences, rather than a
-          physical kit. The box is our way of wrapping up a little possibility.
-          All listings and visits here are demo examples.
+          A bundle includes activity sessions, not a physical kit. The box is an
+          illustration. All listings and visits here are demo examples.
         </p>
       </div>
     </div>
@@ -1411,35 +1421,104 @@ function BundleBuilder() {
   );
   const [picks, setPicks] = useState<Record<string, string[]>>({});
   const [restored, setRestored] = useState(false);
-  useEffect(() => {
-    try {
-      const draft = JSON.parse(
-        localStorage.getItem("hobly-bundle-draft") || "null",
-      );
-      const saved = JSON.parse(
-        localStorage.getItem("hobly-cart") || "null",
-      ) as Cart | null;
-      if (draft?.kind === kind) setPicks(draft.picks);
-      else if (saved?.kind === kind) {
-        const result: Record<string, string[]> = {};
-        for (const item of saved.items)
-          (result[item.activityId] ??= []).push(item.sessionId);
-        setPicks(result);
+  const draftKey = (type: "discovery" | "extended") =>
+    `hobly-bundle-draft-${type}`;
+  const validPicks = useCallback(
+    (value: unknown, type: "discovery" | "extended") => {
+      if (!value || typeof value !== "object" || Array.isArray(value))
+        return {};
+      const required = type === "extended" ? 2 : 1;
+      const result: Record<string, string[]> = {};
+      for (const [activityId, ids] of Object.entries(value)) {
+        const activity = state.activities.find(
+          (candidate) =>
+            candidate.id === activityId && candidate.status === "published",
+        );
+        if (
+          !activity ||
+          !Array.isArray(ids) ||
+          ids.length !== required ||
+          Object.keys(result).length >= 3
+        )
+          continue;
+        const chosen = ids.filter(
+          (id): id is string =>
+            typeof id === "string" &&
+            activity.sessions.some(
+              (session) =>
+                session.id === id &&
+                new Date(session.start).getTime() > Date.now() &&
+                (state.availability[id] ?? session.capacity) > 0,
+            ),
+        );
+        if (chosen.length === required && new Set(chosen).size === required)
+          result[activityId] = chosen;
       }
-    } catch {}
-    setRestored(true);
-  }, [kind]);
+      return result;
+    },
+    [state.activities, state.availability],
+  );
+  const readDraft = useCallback(
+    (type: "discovery" | "extended") => {
+      try {
+        const draft = JSON.parse(
+          localStorage.getItem(draftKey(type)) || "null",
+        );
+        if (draft) return validPicks(draft, type);
+        const legacy = JSON.parse(
+          localStorage.getItem("hobly-bundle-draft") || "null",
+        );
+        if (legacy?.kind === type) return validPicks(legacy.picks, type);
+        const saved = JSON.parse(
+          localStorage.getItem("hobly-cart") || "null",
+        ) as Cart | null;
+        if (saved?.kind === type) {
+          const fromCart: Record<string, string[]> = {};
+          for (const item of saved.items)
+            (fromCart[item.activityId] ??= []).push(item.sessionId);
+          return validPicks(fromCart, type);
+        }
+      } catch {
+        /* Ignore malformed local drafts. */
+      }
+      return {};
+    },
+    [validPicks],
+  );
   useEffect(() => {
-    if (restored)
-      localStorage.setItem(
-        "hobly-bundle-draft",
-        JSON.stringify({ kind, picks }),
-      );
+    setPicks(readDraft(kind));
+    setRestored(true);
+    // Restore once; tariff changes explicitly load their own draft below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (restored) localStorage.setItem(draftKey(kind), JSON.stringify(picks));
   }, [picks, kind, restored]);
+  useEffect(() => {
+    if (!restored) return;
+    const clean = validPicks(picks, kind);
+    if (JSON.stringify(clean) !== JSON.stringify(picks)) setPicks(clean);
+  }, [state.activities, state.availability, restored, kind, validPicks, picks]);
   const [filter, setFilter] = useState("");
   const [choosing, setChoosing] = useState<Activity | null>(null);
   const count = Object.keys(picks).length;
   const needed = kind === "extended" ? 2 : 1;
+  function chooseKind(nextKind: "discovery" | "extended") {
+    if (nextKind === kind) return;
+    localStorage.setItem(draftKey(kind), JSON.stringify(picks));
+    setKind(nextKind);
+    setPicks(readDraft(nextKind));
+  }
+  function continueToCheckout() {
+    if (count !== 3) return;
+    setCart({
+      kind,
+      items: Object.entries(picks).flatMap(([activityId, ids]) =>
+        ids.map((sessionId) => ({ activityId, sessionId })),
+      ),
+    });
+    router.push("/checkout");
+  }
   function save(a: Activity, ids: string[]) {
     if (ids.length !== needed) {
       notify(
@@ -1449,7 +1528,7 @@ function BundleBuilder() {
     }
     if (!picks[a.id] && count >= 3) {
       notify(
-        "Three is the magic number. Remove a hobby to try a different one.",
+        "Your bundle has three hobbies. Remove one before choosing another.",
       );
       return;
     }
@@ -1459,9 +1538,13 @@ function BundleBuilder() {
   return (
     <div className="page-wrap builder-page">
       <PageIntro
-        eyebrow="FOLLOW YOUR CURIOSITY"
-        title="Make it your kind of bundle."
-        description="Three different hobbies. Your choice of dates. A little adventure to look forward to."
+        eyebrow="BUILD YOUR BUNDLE"
+        title="Pick your three."
+        description={
+          kind === "discovery"
+            ? "Three different hobbies. One price. No membership."
+            : "Three different hobbies. Two sessions per hobby. One price. No membership."
+        }
       />
       <div className="builder-layout">
         <div>
@@ -1472,19 +1555,15 @@ function BundleBuilder() {
           >
             <button
               className={kind === "discovery" ? "selected" : ""}
-              onClick={() => {
-                setKind("discovery");
-                setPicks({});
-              }}
+              aria-pressed={kind === "discovery"}
+              onClick={() => chooseKind("discovery")}
             >
               Discovery <span>3 visits · €39.99</span>
             </button>
             <button
               className={kind === "extended" ? "selected" : ""}
-              onClick={() => {
-                setKind("extended");
-                setPicks({});
-              }}
+              aria-pressed={kind === "extended"}
+              onClick={() => chooseKind("extended")}
             >
               Extended <span>6 visits · €74.99</span>
             </button>
@@ -1506,7 +1585,7 @@ function BundleBuilder() {
               </button>
             ))}
           </div>
-          <div className="builder-grid">
+          <div className="builder-grid" id="builder-choices">
             {state.activities
               .filter(
                 (a) =>
@@ -1521,7 +1600,7 @@ function BundleBuilder() {
                   <div className="builder-image">
                     <img
                       src={asset(a.image)}
-                      alt={a.hobby}
+                      alt={activityImageAlt(a)}
                       width={600}
                       height={400}
                       loading="lazy"
@@ -1544,9 +1623,14 @@ function BundleBuilder() {
                       className={
                         "button full " + (picks[a.id] ? "outline" : "orange")
                       }
+                      disabled={!picks[a.id] && count >= 3}
                       onClick={() => setChoosing(a)}
                     >
-                      {picks[a.id] ? "Change dates" : "Choose this hobby"}
+                      {picks[a.id]
+                        ? "Change dates"
+                        : count >= 3
+                          ? "Bundle full"
+                          : "Choose hobby"}
                       {picks[a.id] ? (
                         <CalendarDays size={16} />
                       ) : (
@@ -1558,10 +1642,13 @@ function BundleBuilder() {
               ))}
           </div>
         </div>
-        <aside className="bundle-progress">
-          <span className="eyebrow">A LITTLE LOOK AT YOUR BUNDLE</span>
+        <aside className="bundle-progress" aria-label="Your bundle">
+          <span className="eyebrow">YOUR BUNDLE</span>
           <h2>
-            {count} of 3 hobbies<span>chosen</span>
+            {count} / 3 selected
+            <span>
+              {3 - count} {count === 2 ? "hobby" : "hobbies"} to choose
+            </span>
           </h2>
           <div className="progress-track">
             {[1, 2, 3].map((n) => (
@@ -1576,11 +1663,12 @@ function BundleBuilder() {
                 <img src={asset(a.image)} alt="" width={56} height={56} />
                 <div>
                   <strong>{a.hobby}</strong>
-                  {picks[id].map((sid) => (
-                    <span key={sid}>
-                      {dateLabel(a.sessions.find((s) => s.id === sid)!.start)}
-                    </span>
-                  ))}
+                  {picks[id].map((sid) => {
+                    const session = a.sessions.find((s) => s.id === sid);
+                    return session ? (
+                      <span key={sid}>{dateLabel(session.start)}</span>
+                    ) : null;
+                  })}
                 </div>
                 <button
                   className="icon-button"
@@ -1595,10 +1683,18 @@ function BundleBuilder() {
                 </button>
               </div>
             ) : (
-              <div className="bundle-slot" key={n}>
-                <span>{n + 1}</span>A little room for possibility
+              <button
+                className="bundle-slot"
+                key={n}
+                onClick={() =>
+                  document
+                    .getElementById("builder-choices")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                }
+              >
+                <span>{n + 1}</span>Choose a hobby
                 <Plus size={17} />
-              </div>
+              </button>
             );
           })}
           <div className="bundle-total">
@@ -1611,20 +1707,27 @@ function BundleBuilder() {
           <button
             className="button orange full"
             disabled={count !== 3}
-            onClick={() => {
-              setCart({
-                kind,
-                items: Object.entries(picks).flatMap(([activityId, ids]) =>
-                  ids.map((sessionId) => ({ activityId, sessionId })),
-                ),
-              });
-              router.push("/checkout");
-            }}
+            onClick={continueToCheckout}
           >
-            Let’s make it happen <Arrow />
+            Continue to checkout <Arrow />
           </button>
           <p className="subtle-note">Demo checkout · No card needed</p>
         </aside>
+      </div>
+      <div className="builder-mobile-progress" aria-label="Bundle progress">
+        <div>
+          <strong>{count} / 3 selected</strong>
+          <span>
+            {money(pricing[kind])} · {3 - count} to choose
+          </span>
+        </div>
+        <button
+          className="button orange"
+          disabled={count !== 3}
+          onClick={continueToCheckout}
+        >
+          Continue <Arrow size={16} />
+        </button>
       </div>
       {choosing && (
         <SessionPicker
@@ -1655,7 +1758,7 @@ function SessionPicker({
   const [ids, setIds] = useState(initial);
   return (
     <Modal
-      title={"A little " + a.hobby.toLowerCase() + " time."}
+      title={"Choose " + a.hobby.toLowerCase() + " dates"}
       onClose={onClose}
     >
       <p>
@@ -1704,7 +1807,7 @@ function SessionPicker({
         disabled={ids.length !== count}
         onClick={() => onSave(ids)}
       >
-        Add to my bundle <Check size={17} />
+        Save dates <Check size={17} />
       </button>
     </Modal>
   );
@@ -1810,10 +1913,10 @@ function Checkout() {
         <span className="confirmation-icon">
           <CheckCircle2 size={54} />
         </span>
-        <span className="eyebrow">A LITTLE YES TO SOMETHING NEW</span>
-        <h1>You’re in. Stay curious.</h1>
+        <span className="eyebrow">BOOKING CONFIRMED</span>
+        <h1>Booking confirmed.</h1>
         <p>
-          Your demo adventure is booked. We’ll keep everything you need in My
+          Your demo booking is ready. Find your dates and details in My
           bookings.
         </p>
         <div className="booking-reference">
@@ -1821,10 +1924,10 @@ function Checkout() {
           <span>Demo booking · No payment taken</span>
         </div>
         <ButtonLink href="/bookings">
-          See my bookings <Arrow />
+          My bookings <Arrow />
         </ButtonLink>
         <Link href="/discover" className="text-link">
-          Find a little more inspiration
+          You might also like
         </Link>
       </div>
     );
@@ -1833,33 +1936,33 @@ function Checkout() {
       <div className="page-wrap">
         <Empty
           icon={<ShoppingBag />}
-          title="Your next chapter is still open."
-          text="Choose a first try or build your three-hobby bundle to get started."
+          title="Your bag is empty."
+          text="Choose an activity or build a three-hobby bundle to get started."
           href="/discover"
-          cta="Find a little inspiration"
+          cta="Explore hobbies"
         />
       </div>
     );
   return (
     <div className="page-wrap checkout-page">
       <PageIntro
-        eyebrow="YOUR NEXT LITTLE ADVENTURE"
-        title="Make room for something new."
-        description="Check your dates. Take a little leap. We’ll see you on the other side."
+        eyebrow="REVIEW YOUR BOOKING"
+        title="Checkout"
+        description="Check your selected dates and total before you confirm."
       />
       <div className="checkout-layout">
         <section className="checkout-details">
           <div className="demo-notice">
             <Sparkles />
             <div>
-              <strong>This is a demo. Keep your wallet happy.</strong>
+              <strong>Demo booking. No payment will be taken.</strong>
               <p>
                 All visits, venues and profiles are examples. No card details,
                 real payments or emails are involved.
               </p>
             </div>
           </div>
-          <h2>A little about you.</h2>
+          <h2>Your details</h2>
           {state.user ? (
             <div className="checkout-user">
               <span className="avatar">{state.user.name[0]}</span>
@@ -1872,8 +1975,8 @@ function Checkout() {
           ) : (
             <div className="checkout-signin">
               <p>
-                Sign in so your first tries have a place to call home. Your bag
-                stays right here.
+                Sign in to save this booking to your account. Your selections
+                will stay in your bag.
               </p>
               <ButtonLink href="/login?next=/checkout">
                 Sign in to continue <Arrow />
@@ -1893,7 +1996,7 @@ function Checkout() {
             </div>
           )}
           <div className="checkout-terms">
-            <h2>A little peace of mind.</h2>
+            <h2>Cancellation policy</h2>
             <p>
               Cancel the whole booking free of charge until 24 hours before the
               first visit. Your selected sessions are reserved together when you
@@ -1918,7 +2021,7 @@ function Checkout() {
           </div>
         </section>
         <aside className="checkout-summary">
-          <h2>Good things ahead.</h2>
+          <h2>Order summary</h2>
           <CartSummary editable />
           <button
             className="button orange full"
@@ -1974,14 +2077,14 @@ function Bookings() {
   const { state, act, busy, notify } = useApp();
   const [cancel, setCancel] = useState<Booking | null>(null);
   if (!state.user)
-    return <SignInGate text="Sign in to find your upcoming adventures." />;
+    return <SignInGate text="Sign in to see your upcoming bookings." />;
   const orders = state.bookings.filter((b) => b.userId === state.user?.id);
   return (
     <div className="page-wrap bookings-page">
       <PageIntro
-        eyebrow="YOUR LITTLE ADVENTURES"
-        title="Good things in your calendar."
-        description="Everything you’ve said a little yes to, all in one place."
+        eyebrow="MY BOOKINGS"
+        title="My bookings"
+        description="Your upcoming and past activity bookings in one place."
       />
       <div className="booking-list">
         {orders.length ? (
@@ -2051,7 +2154,7 @@ function Bookings() {
         ) : (
           <Empty
             icon={<CalendarDays />}
-            title="Make a little plan for yourself."
+            title="No bookings yet."
             text="Your first hobby is waiting. Find it, pick a date, and we’ll keep the details right here."
             href="/discover"
             cta="Explore hobbies"
@@ -2059,10 +2162,7 @@ function Bookings() {
         )}
       </div>
       {cancel && (
-        <Modal
-          title="A little change of plans?"
-          onClose={() => setCancel(null)}
-        >
+        <Modal title="Cancel this booking?" onClose={() => setCancel(null)}>
           <p>
             Cancel all {cancel.items.length} visits in booking {cancel.id}? Your
             spots will become available to someone else. No payment or refund is
@@ -2075,9 +2175,7 @@ function Bookings() {
               void act("cancel", { id: cancel.id })
                 .then(() => {
                   setCancel(null);
-                  notify(
-                    "Booking cancelled. There’s always another little adventure.",
-                  );
+                  notify("Booking cancelled.");
                 })
                 .catch(() => {})
             }
@@ -2085,7 +2183,7 @@ function Bookings() {
             Yes, cancel this demo booking
           </button>
           <button className="text-button full" onClick={() => setCancel(null)}>
-            Keep my adventure
+            Keep booking
           </button>
         </Modal>
       )}
@@ -2093,7 +2191,7 @@ function Bookings() {
   );
 }
 function SignInGate({
-  text = "Sign in to keep your little possibilities together.",
+  text = "Sign in to see your bookings and saved activities.",
 }: {
   text?: string;
 }) {
@@ -2101,7 +2199,7 @@ function SignInGate({
     <div className="page-wrap">
       <Empty
         icon={<UserRound />}
-        title="A little hello first."
+        title="Sign in to continue."
         text={text}
         href="/login"
         cta="Sign in or try a demo profile"
@@ -2116,8 +2214,8 @@ function Crews() {
     <div className="page-wrap crews-page">
       <PageIntro
         eyebrow="IT’S A LITTLE BETTER TOGETHER · 18+"
-        title="Find your kind of people."
-        description="Same curiosity. New company. Meet a small crew and try something new together."
+        title="Find your crew."
+        description="Meet a small group and try an activity together. Crews are for adults 18+."
       >
         <ButtonLink href="/crews/create">
           Start a crew <Plus size={18} />
@@ -2149,7 +2247,7 @@ function Crews() {
         </span>
       </div>
       <div className="section-heading">
-        <h2>A little company nearby.</h2>
+        <h2>Crews near you</h2>
         <span className="subtle-note">
           Illustrative groups · No real participants
         </span>
@@ -2182,7 +2280,7 @@ function Crews() {
       </div>
       {!state.crews.some((c) => !filter || c.category === filter) && (
         <Empty
-          title="A little room for a new crew."
+          title="No crews yet."
           text="No groups in this category yet. You could be the one to start something good."
           href="/crews/create"
           cta="Start a crew"
@@ -2255,9 +2353,7 @@ function CrewDetail({ id }: { id: string }) {
                 void act(joined ? "crewLeave" : "crewJoin", { id: c.id })
                   .then(() =>
                     notify(
-                      joined
-                        ? "You’ve left the crew."
-                        : "You’re in. A little company awaits.",
+                      joined ? "You’ve left the crew." : "You joined the crew.",
                     ),
                   )
                   .catch((e) => setError(e.message));
@@ -2346,8 +2442,8 @@ function CrewCreate() {
   return (
     <div className="page-wrap narrow-page">
       <PageIntro
-        eyebrow="GOOD THINGS START WITH A LITTLE HELLO · 18+"
-        title="Make a little company."
+        eyebrow="CREATE A CREW · 18+"
+        title="Create a crew."
         description="Bring a few curious people together. Choose a hobby, a public meeting place and a time."
       />
       <form
@@ -2394,7 +2490,7 @@ function CrewCreate() {
           </label>
         </div>
         <label>
-          A little about your crew
+          About your crew
           <textarea
             name="description"
             placeholder="What will you try? Where will you meet? Make beginners feel welcome."
@@ -2452,31 +2548,13 @@ function Auth({ register = false }: { register?: boolean }) {
   }
   return (
     <div className="auth-page page-wrap">
-      <div className="auth-art">
-        <span className="eyebrow">A LITTLE CURIOUS. A LITTLE MORE YOU.</span>
-        <h2>
-          Good things
-          <br />
-          start with
-          <br />a little hello<span>.</span>
-        </h2>
-        <img
-          src={asset("nature")}
-          alt="A little daisy in bloom"
-          width={500}
-          height={500}
-        />
-        <span className="auth-art-star" aria-hidden="true">
-          ✳
-        </span>
-      </div>
       <div className="auth-content">
-        <span className="eyebrow">WELCOME TO YOUR NEXT CHAPTER</span>
-        <h1>{register ? "Hello, curious you." : "A little hello again."}</h1>
+        <span className="eyebrow">YOUR HOBLY ACCOUNT</span>
+        <h1>{register ? "Create your account." : "Welcome back."}</h1>
         <p>
           {register
-            ? "A place for your hobbies, your first tries, your people."
-            : "Your next favourite thing is waiting for you."}
+            ? "Save your bookings and follow the hobbies you enjoy."
+            : "Sign in to see your bookings and saved activities."}
         </p>
         <form
           onSubmit={(e) => {
@@ -2537,7 +2615,7 @@ function Auth({ register = false }: { register?: boolean }) {
             </p>
           )}
           <button className="button orange full" disabled={busy}>
-            {register ? "Start my little adventure" : "Welcome back"}
+            {register ? "Create account" : "Sign in"}
             <Arrow />
           </button>
         </form>
@@ -2584,6 +2662,15 @@ function Auth({ register = false }: { register?: boolean }) {
           </p>
         </div>
       </div>
+      <div className="auth-art" aria-hidden="true">
+        <span className="eyebrow">MAKE SOMETHING YOURS</span>
+        <h2>
+          Find time for
+          <br />
+          what you love<span>.</span>
+        </h2>
+        <img src={asset("nature")} alt="" width={500} height={500} />
+      </div>
     </div>
   );
 }
@@ -2595,9 +2682,9 @@ function Profile() {
   return (
     <div className="page-wrap profile-page">
       <PageIntro
-        eyebrow="YOUR LITTLE CORNER OF HOBLY"
+        eyebrow="YOUR ACCOUNT"
         title={`Hello, ${u.name}.`}
-        description="A little more you. One first try at a time."
+        description="Manage your bookings and saved hobbies."
       />
       <div className="profile-layout">
         <div className="profile-summary">
@@ -2633,7 +2720,7 @@ function Profile() {
               void act("logout")
                 .then(() => {
                   router.push("/");
-                  notify("See you soon. Stay curious.");
+                  notify("Signed out.");
                 })
                 .catch(() => {})
             }
@@ -2649,11 +2736,11 @@ function Profile() {
             void act("profile", {
               name: new FormData(e.currentTarget).get("name"),
             })
-              .then(() => notify("A little update, saved."))
+              .then(() => notify("Changes saved."))
               .catch(() => {});
           }}
         >
-          <h2>A little about you.</h2>
+          <h2>Your details</h2>
           <label>
             Your name
             <input
@@ -2701,7 +2788,7 @@ function ProviderDashboard() {
     <div className="page-wrap dashboard">
       <PageIntro
         eyebrow="FOR THE PEOPLE WHO MAKE IT HAPPEN · DEMO"
-        title={`A little overview, ${u.name}.`}
+        title="Business overview"
         description="Your activities, your new beginners, your next chapter."
       >
         <button className="button orange" onClick={() => setEdit("new")}>
@@ -2727,7 +2814,7 @@ function ProviderDashboard() {
         accrue commission in this demo.
       </p>
       <div className="dashboard-section">
-        <h2>Your little experiences.</h2>
+        <h2>Your activities</h2>
         <div className="table-scroll">
           <table>
             <thead>
@@ -2788,7 +2875,7 @@ function ProviderDashboard() {
             >
               <span>
                 {plan === "free"
-                  ? "A little start"
+                  ? "Get started"
                   : plan === "introductory"
                     ? "Introductory"
                     : "Standard"}
@@ -2830,9 +2917,7 @@ function ProviderDashboard() {
       </div>
       {edit && (
         <Modal
-          title={
-            edit === "new" ? "A new little experience." : "A little update."
-          }
+          title={edit === "new" ? "New activity" : "Edit activity"}
           onClose={() => setEdit(null)}
         >
           <form
@@ -2902,7 +2987,7 @@ function ProviderDashboard() {
               />
             </label>
             <label>
-              A little about the experience
+              About the activity
               <textarea
                 name="description"
                 minLength={20}
@@ -2947,7 +3032,7 @@ function AccessDenied() {
     <div className="page-wrap">
       <Empty
         icon={<ShieldCheck />}
-        title="A little different kind of account."
+        title="Provider account required."
         text="This workspace needs the appropriate role. You can try the provider or administrator demo profile from sign in."
         href="/login"
         cta="Choose a demo profile"
@@ -2968,7 +3053,7 @@ function Admin() {
     <div className="page-wrap dashboard">
       <PageIntro
         eyebrow="KEEPING A LITTLE GOOD IN THE COMMUNITY · DEMO"
-        title="A little care goes a long way."
+        title="Admin dashboard"
         description="Review demo providers, listings, groups and reports. Every change leaves a record."
       />
       <div className="filter-categories">
@@ -3095,7 +3180,7 @@ function Admin() {
               </div>
             ))
           ) : (
-            <p>No reports. A little peace and quiet.</p>
+            <p>No reports to review.</p>
           ))}
         {tab === "bookings" &&
           (state.bookings.length ? (
@@ -3153,14 +3238,14 @@ const info: Record<
   }
 > = {
   about: {
-    eyebrow: "A LITTLE CURIOUS ABOUT US?",
+    eyebrow: "ABOUT HOBLY",
     title: "More doing. More you.",
     description:
-      "We think the best things in life often start with “I’ve always wanted to try that.” Hobly is here for that little moment.",
+      "Hobly helps you try the hobbies you have been meaning to explore.",
     sections: [
       [
-        "A small start, a whole new side of you.",
-        "Hobly is a prototype for discovering beginner-friendly activities in Antwerp. We bring the practical details, clear prices and first dates together, so taking the first step feels a little easier.",
+        "A clear first step",
+        "Hobly is a prototype for discovering beginner-friendly activities in Antwerp. We bring practical details, clear prices and available dates together.",
       ],
       [
         "Your first try, without the guesswork.",
@@ -3171,15 +3256,16 @@ const info: Record<
         "The €39.99 Discovery Bundle includes one session in each of three different hobbies. The €74.99 Extended Bundle includes two sessions per hobby. Choose your own activities and dates.",
       ],
       [
-        "A little company, when you want it.",
+        "Join a crew if you want company",
         "Crews help adults aged 18+ find a small group to try something together. All groups, participants, providers and availability in this version are demonstration data. We have no confirmed commercial partners or live payments.",
       ],
     ],
   },
   help: {
-    eyebrow: "A LITTLE HELP GOES A LONG WAY",
+    eyebrow: "HELP & FAQS",
     title: "You bring the questions.",
-    description: "We’ll take care of the little details.",
+    description:
+      "Find practical answers about bookings, bundles and eligibility.",
     sections: [
       [
         "Do I need any experience?",
@@ -3208,7 +3294,7 @@ const info: Record<
     ],
   },
   privacy: {
-    eyebrow: "A LITTLE RESPECT FOR YOUR PRIVACY",
+    eyebrow: "PRIVACY",
     title: "Your details, handled with care.",
     description:
       "Prototype privacy information. This version runs as a local demonstration.",
@@ -3232,7 +3318,7 @@ const info: Record<
     ],
   },
   terms: {
-    eyebrow: "A LITTLE CLARITY FOR EVERYONE",
+    eyebrow: "DEMO TERMS",
     title: "The small print, simply.",
     description:
       "Demo terms. No commercial activity or real-world reservations are created here.",
@@ -3256,7 +3342,7 @@ const info: Record<
     ],
   },
   contact: {
-    eyebrow: "A LITTLE CONVERSATION",
+    eyebrow: "CONTACT",
     title: "Let’s start with hello.",
     description:
       "Have a question about trying a new hobby, or an idea for Hobly?",
@@ -3279,10 +3365,10 @@ const info: Record<
     eyebrow: "FOR THE PEOPLE BEHIND THE PASSIONS",
     title: "Their first try. Your next regular.",
     description:
-      "You make the experience. We help a little curiosity find its way to your door.",
+      "You run the activity. Hobly helps people discover and book it.",
     sections: [
       [
-        "A little more discovery, less admin.",
+        "Manage activities in one place",
         "List your beginner-friendly sessions, show people what to expect, manage your capacity and see bookings in one place. These are demo tools; no commercial providers have been onboarded.",
       ],
       [
@@ -3327,11 +3413,11 @@ function InfoPage({ name }: { name: string }) {
       <div className="mini-bundle">
         <Sparkles />
         <div>
-          <h3>A little curiosity changes things.</h3>
+          <h3>Ready to try something?</h3>
           <p>Let’s find your next first try.</p>
         </div>
         <ButtonLink href={name === "contact" ? "/help" : "/discover"}>
-          {name === "contact" ? "A little help" : "Explore hobbies"} <Arrow />
+          {name === "contact" ? "Get help" : "Explore hobbies"} <Arrow />
         </ButtonLink>
       </div>
     </div>
@@ -3346,7 +3432,7 @@ function HomeCategories() {
           Explore hobbies<span className="heading-dot">.</span>
         </h2>
         <p>
-          Follow a little curiosity.
+          Discover a new activity.
           <br />
           Find a whole new side of you.
         </p>
@@ -3397,11 +3483,11 @@ function HomeBundle() {
           aria-label="Build your three-hobby Discovery Bundle"
         />
         <div className="bundle-copy">
-          <span className="eyebrow">A LITTLE BIT OF EVERYTHING</span>
+          <span className="eyebrow">THREE HOBBIES, ONE PRICE</span>
           <h2>
             Three hobbies.
             <br />
-            So many possibilities.
+            One bundle.
           </h2>
           <p>
             Your next favourite thing is out there.
@@ -3424,7 +3510,7 @@ function HomeBundle() {
           <div className="bundle-badge">
             <span>
               3 hobbies.
-              <br />1 curious you.
+              <br />1 bundle.
             </span>
             <span className="badge-star">✳</span>
           </div>
@@ -3448,7 +3534,7 @@ function HomeCrews() {
         <p>
           Find your people. Try something new.
           <br />
-          Make a little story together.
+          Share the first step.
         </p>
         <ButtonLink href="/crews" variant="outline">
           Find your crew <Arrow />

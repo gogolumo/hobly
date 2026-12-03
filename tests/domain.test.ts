@@ -3,14 +3,36 @@ import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { seed } from "../src/lib/seed";
+import { seed, migrateDemoCopy } from "../src/lib/seed";
 import { allocate, remaining, validateCart } from "../src/lib/rules";
 import { execute, snapshot } from "../src/lib/service";
 import { transact } from "../src/lib/store";
 import type { Cart } from "../src/lib/types";
-import {fromBrussels,brusselsInput} from '../src/lib/time';
-test('session input uses Brussels winter and summer time and rejects the DST gap',()=>{assert.equal(fromBrussels('2027-01-15T12:00'),'2027-01-15T11:00:00.000Z');assert.equal(fromBrussels('2027-07-15T12:00'),'2027-07-15T10:00:00.000Z');assert.equal(brusselsInput('2027-07-15T10:00:00.000Z'),'2027-07-15T12:00');assert.throws(()=>fromBrussels('2027-03-28T02:30'),/clock change/);});
+import { fromBrussels, brusselsInput } from "../src/lib/time";
+test("session input uses Brussels winter and summer time and rejects the DST gap", () => {
+  assert.equal(fromBrussels("2027-01-15T12:00"), "2027-01-15T11:00:00.000Z");
+  assert.equal(fromBrussels("2027-07-15T12:00"), "2027-07-15T10:00:00.000Z");
+  assert.equal(brusselsInput("2027-07-15T10:00:00.000Z"), "2027-07-15T12:00");
+  assert.throws(() => fromBrussels("2027-03-28T02:30"), /clock change/);
+});
 const fresh = () => seed();
+test("demo copy migration updates legacy fixtures without changing edited records or bookings", () => {
+  const db = fresh();
+  const pottery = db.activities.find((activity) => activity.id === "pottery")!;
+  const pasta = db.activities.find((activity) => activity.id === "pasta")!;
+  pottery.title = "A little clay, a lot of possibility";
+  pottery.description =
+    "Get your hands messy and your mind quiet. Learn to shape a small bowl on the wheel, with a friendly guide right beside you.";
+  pasta.title = "Provider custom title";
+  const originalPrice = pottery.price;
+  const originalSessions = structuredClone(pottery.sessions);
+  migrateDemoCopy(db);
+  assert.equal(pottery.title, "Shape your first pottery bowl");
+  assert.match(pottery.description, /centre clay/);
+  assert.equal(pasta.title, "Provider custom title");
+  assert.equal(pottery.price, originalPrice);
+  assert.deepEqual(pottery.sessions, originalSessions);
+});
 const cart = (ids = ["pottery"], extended = false): Cart => ({
   kind: ids.length === 1 ? "single" : extended ? "extended" : "discovery",
   items: ids.flatMap((activityId) =>

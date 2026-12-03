@@ -31,9 +31,12 @@ test("first try → checkout → confirmation → reload → cancellation", asyn
   await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: "Confirm demo booking" }).click();
   await expect(
-    page.getByRole("heading", { name: "You’re in. Stay curious." }),
+    page.getByRole("heading", { name: "Booking confirmed." }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "See my bookings" }).click();
+  await page
+    .locator(".confirmation")
+    .getByRole("link", { name: "My bookings" })
+    .click();
   await expect(page).toHaveURL(/bookings/);
   await page.reload();
   await expect(page.locator(".order-card")).not.toHaveCount(0);
@@ -62,26 +65,29 @@ test("Discovery and Extended bundles keep the correct visit counts", async ({
       const card = page.locator(".builder-card").filter({
         has: page.getByRole("heading", { name: title, exact: true }),
       });
-      await card.getByRole("button", { name: "Choose this hobby" }).click();
+      await card.getByRole("button", { name: "Choose hobby" }).click();
       const dialog = page.getByRole("dialog");
       if (kind === "discovery") await dialog.getByRole("radio").first().check();
       else {
         await dialog.getByRole("checkbox").nth(0).check();
         await dialog.getByRole("checkbox").nth(1).check();
       }
-      await dialog.getByRole("button", { name: "Add to my bundle" }).click();
+      await dialog.getByRole("button", { name: "Save dates" }).click();
     }
     await expect(
-      page.getByRole("heading", { name: /3 of 3 hobbies/ }),
+      page.getByRole("heading", { name: /3 \/ 3 selected/ }),
     ).toBeVisible();
-    await page.getByRole("button", { name: "Let’s make it happen" }).click();
+    await page
+      .locator(".bundle-progress")
+      .getByRole("button", { name: "Continue to checkout" })
+      .click();
     await expect(page.locator(".cart-item")).toHaveCount(
       kind === "discovery" ? 3 : 6,
     );
     await page.getByRole("checkbox").check();
     await page.getByRole("button", { name: "Confirm demo booking" }).click();
     await expect(
-      page.getByRole("heading", { name: "You’re in. Stay curious." }),
+      page.getByRole("heading", { name: "Booking confirmed." }),
     ).toBeVisible();
     await page.goto("/bookings");
     const order = page.locator(".order-card").first();
@@ -90,6 +96,79 @@ test("Discovery and Extended bundles keep the correct visit counts", async ({
       .getByRole("button", { name: "Yes, cancel this demo booking" })
       .click();
   }
+});
+test("bundle draft survives reload and tariff changes, and caps selection at three", async ({
+  page,
+}) => {
+  await page.goto("/bundles/build");
+  const card = (name: string) =>
+    page.locator(".builder-card").filter({
+      has: page.getByRole("heading", { name, exact: true }),
+    });
+  for (const name of ["Pottery", "Pasta making", "Guitar"]) {
+    await card(name).getByRole("button", { name: "Choose hobby" }).click();
+    await page.getByRole("dialog").getByRole("radio").first().check();
+    await page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Save dates" })
+      .click();
+  }
+  await expect(page.locator(".bundle-progress h2")).toContainText(
+    "3 / 3 selected",
+  );
+  await expect(
+    card("Dance").getByRole("button", { name: "Bundle full" }),
+  ).toBeDisabled();
+  await card("Pottery").getByRole("button", { name: "Change dates" }).click();
+  await page.getByRole("dialog").getByRole("radio").nth(1).check();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Save dates" })
+    .click();
+  await page.reload();
+  await expect(page.locator(".bundle-progress h2")).toContainText(
+    "3 / 3 selected",
+  );
+  await page.getByRole("button", { name: /Extended 6 visits/ }).click();
+  await expect(page.locator(".bundle-progress h2")).toContainText(
+    "0 / 3 selected",
+  );
+  await page.getByRole("button", { name: /Discovery 3 visits/ }).click();
+  await expect(page.locator(".bundle-progress h2")).toContainText(
+    "3 / 3 selected",
+  );
+  await page
+    .locator(".bundle-progress")
+    .getByRole("button", { name: "Remove Pottery" })
+    .click();
+  await expect(page.locator(".bundle-progress h2")).toContainText(
+    "2 / 3 selected",
+  );
+  await expect(
+    card("Dance").getByRole("button", { name: "Choose hobby" }),
+  ).toBeEnabled();
+  if ((page.viewportSize()?.width || 0) < 700)
+    await expect(page.locator(".builder-mobile-progress")).toBeVisible();
+});
+test("builder discards stale activity and session drafts", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "hobly-bundle-draft-discovery",
+      JSON.stringify({
+        missing: ["missing-date"],
+        pottery: ["missing-date"],
+      }),
+    );
+  });
+  await page.goto("/bundles/build");
+  await expect(page.locator(".bundle-progress h2")).toContainText(
+    "0 / 3 selected",
+  );
+  await expect(
+    page
+      .locator(".bundle-progress")
+      .getByRole("button", { name: "Continue to checkout" }),
+  ).toBeDisabled();
 });
 test("underage direct requests fail, adult membership persists and reports reach moderation", async ({
   page,
@@ -141,11 +220,11 @@ test("favourites, profile login and logout persist correctly", async ({
   await page.getByRole("button", { name: "Save Pottery", exact: true }).click();
   await page.goto("/favorites");
   await expect(
-    page.getByRole("heading", { name: "A little clay, a lot of possibility" }),
+    page.getByRole("heading", { name: "Shape your first pottery bowl" }),
   ).toBeVisible();
   await page.reload();
   await expect(
-    page.getByRole("heading", { name: "A little clay, a lot of possibility" }),
+    page.getByRole("heading", { name: "Shape your first pottery bowl" }),
   ).toBeVisible();
   await page
     .getByRole("button", { name: "Unsave Pottery", exact: true })
@@ -154,7 +233,7 @@ test("favourites, profile login and logout persist correctly", async ({
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
   await page.goto("/profile");
   await expect(
-    page.getByRole("heading", { name: "A little hello first." }),
+    page.getByRole("heading", { name: "Sign in to continue." }),
   ).toBeVisible();
 });
 test("filters roundtrip in URL, empty states, dialogs and 404 work", async ({
@@ -200,7 +279,7 @@ test("provider isolation and administrator audit are enforced through API", asyn
   expect(denied.status()).toBe(400);
   await page.goto("/provider/dashboard");
   await expect(
-    page.getByRole("heading", { name: "A little overview, Robin." }),
+    page.getByRole("heading", { name: "Business overview" }),
   ).toBeVisible();
   await page.request.post("/api/action", {
     data: { action: "demoLogin", input: { id: "admin" } },

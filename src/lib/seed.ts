@@ -11,7 +11,7 @@ export function seed(
   const rows = [
     [
       "pottery",
-      "A little clay, a lot of possibility",
+      "Shape your first pottery bowl",
       "art",
       "Pottery",
       "Zuid",
@@ -21,7 +21,7 @@ export function seed(
       90,
       1800,
       "pottery",
-      "Get your hands messy and your mind quiet. Learn to shape a small bowl on the wheel, with a friendly guide right beside you.",
+      "Learn to centre clay and shape a small bowl on the wheel. An instructor guides you through each step; your fired piece can be collected later.",
       ["Clothes you can get clay on", "A hair tie, if you need one"],
       ["Clay, tools and an apron", "Your fired piece to collect later"],
     ],
@@ -37,7 +37,7 @@ export function seed(
       120,
       2000,
       "cooking-photo",
-      "Flour, a few eggs, and your own two hands. Roll fresh tagliatelle and share your very first homemade pasta with the group.",
+      "Mix and roll fresh pasta dough, cut tagliatelle and share a meal with the group. Ingredients, equipment and an apron are provided.",
       ["Closed-toe shoes", "A container for leftovers"],
       ["All ingredients and equipment", "Apron and a shared meal"],
     ],
@@ -53,7 +53,7 @@ export function seed(
       90,
       1500,
       "painting",
-      "No perfect lines required. Try expressive acrylic painting in a sunny studio and leave with a canvas that is completely yours.",
+      "Learn basic acrylic techniques and paint your own canvas in a guided studio session. Paint, brushes, canvas and an apron are provided.",
       ["Clothes you can paint in"],
       ["Paint, brushes and a canvas", "A protective apron"],
     ],
@@ -69,13 +69,13 @@ export function seed(
       90,
       1200,
       "crafts-photo",
-      "Discover the surprisingly soothing rhythm of crochet. Learn the basics and start a colourful little project to take home.",
-      ["Just yourself and a little curiosity"],
+      "Learn the basic stitches and begin a small crochet project to take home. Yarn, a hook and a beginner pattern are provided.",
+      ["No equipment needed"],
       ["Yarn and a crochet hook", "A beginner pattern to keep"],
     ],
     [
       "guitar",
-      "Make your first little melody",
+      "Play your first guitar chords",
       "music",
       "Guitar",
       "Borgerhout",
@@ -85,7 +85,7 @@ export function seed(
       60,
       1500,
       "music-photo",
-      "Never held a guitar? Perfect. Learn a few easy chords and play along with a small, welcoming group.",
+      "Learn a few easy chords and play with a small beginner group. An acoustic guitar and chord sheets are provided.",
       ["Comfortable clothes"],
       ["An acoustic guitar", "Chord sheets to take home"],
     ],
@@ -101,13 +101,13 @@ export function seed(
       60,
       1000,
       "yoga",
-      "Stretch, breathe and find a little space for yourself. A gentle introduction to yoga, with plenty of options for every body.",
+      "Try gentle poses and breathing exercises in a beginner yoga session. A mat and props are provided, with options for different comfort levels.",
       ["Comfortable clothes", "A water bottle"],
       ["A yoga mat and props", "A calm beginner-friendly space"],
     ],
     [
       "walk",
-      "Find a little wild in the city",
+      "Explore nature in Antwerp",
       "nature",
       "Nature walks",
       "Linkeroever",
@@ -117,13 +117,13 @@ export function seed(
       90,
       800,
       "nature-photo",
-      "Explore the quiet side of Antwerp on a guided nature walk. Notice the birds, leaves and little things you usually pass by.",
+      "Take a guided nature walk in Antwerp and learn to spot local birds and plants. Bring walking shoes, water and a weatherproof jacket.",
       ["Walking shoes", "A weatherproof jacket", "Water"],
       ["A local nature guide", "A pocket spotting checklist"],
     ],
     [
       "photography",
-      "See Antwerp a little differently",
+      "Photograph Antwerp on foot",
       "photography",
       "Photography",
       "Centrum",
@@ -133,7 +133,7 @@ export function seed(
       90,
       1600,
       "photography",
-      "Find the light in familiar streets. Learn composition and simple camera settings on a relaxed walk through the old city.",
+      "Practise composition and simple camera settings on a guided walk through the old city. Bring a phone or camera and comfortable shoes.",
       ["A phone or camera", "Comfortable walking shoes"],
       ["A printed creative prompt card", "Practical photography guidance"],
     ],
@@ -149,7 +149,7 @@ export function seed(
       90,
       1800,
       "climbing",
-      "Small steps, a little courage, a big grin. Learn how to climb and land safely with other absolute beginners.",
+      "Learn basic bouldering movement and safe landings with other beginners. Climbing shoes, chalk and coaching are provided.",
       ["Stretchy sportswear", "A water bottle"],
       ["Climbing shoes and chalk", "Safety introduction and coaching"],
     ],
@@ -165,13 +165,13 @@ export function seed(
       60,
       1200,
       "dance",
-      "Shake off the nerves in a friendly introduction to contemporary dance. We will take it one easy step at a time.",
+      "Try beginner contemporary dance exercises in a guided studio class. Wear clean trainers and clothes you can move in.",
       ["Clean trainers", "Clothes you can move in"],
       ["A welcoming dance studio", "Step-by-step guidance"],
     ],
     [
       "coding",
-      "Build your first tiny website",
+      "Build your first website",
       "technology",
       "Creative coding",
       "Centrum",
@@ -265,11 +265,11 @@ export function seed(
     },
     {
       id: "creative",
-      title: "A little creative company",
+      title: "Creative company",
       category: "art",
       district: "Centrum",
       description:
-        "Bring your curiosity and join an easy afternoon of painting together. All levels welcome, especially complete beginners.",
+        "Join a guided painting afternoon with other beginners. Materials are provided; bring clothes you can paint in.",
       image: "crew-creative",
       date: next(6, 13),
       capacity: 6,
@@ -336,4 +336,86 @@ export function seed(
     ],
     stripeEvents: [],
   };
+}
+
+/** Update only untouched fixture copy in an existing local demo store. */
+export function migrateDemoCopy(db: Database): void {
+  const previous: Record<string, [string, string]> = {
+    pottery: [
+      "A little clay, a lot of possibility",
+      "Get your hands messy and your mind quiet. Learn to shape a small bowl on the wheel, with a friendly guide right beside you.",
+    ],
+    pasta: [
+      "Fresh pasta, made by you",
+      "Flour, a few eggs, and your own two hands. Roll fresh tagliatelle and share your very first homemade pasta with the group.",
+    ],
+    painting: [
+      "Your first brush with colour",
+      "No perfect lines required. Try expressive acrylic painting in a sunny studio and leave with a canvas that is completely yours.",
+    ],
+    crochet: [
+      "One loop at a time",
+      "Discover the surprisingly soothing rhythm of crochet. Learn the basics and start a colourful little project to take home.",
+    ],
+    guitar: [
+      "Make your first little melody",
+      "Never held a guitar? Perfect. Learn a few easy chords and play along with a small, welcoming group.",
+    ],
+    yoga: [
+      "A softer start to your weekend",
+      "Stretch, breathe and find a little space for yourself. A gentle introduction to yoga, with plenty of options for every body.",
+    ],
+    walk: [
+      "Find a little wild in the city",
+      "Explore the quiet side of Antwerp on a guided nature walk. Notice the birds, leaves and little things you usually pass by.",
+    ],
+    photography: [
+      "See Antwerp a little differently",
+      "Find the light in familiar streets. Learn composition and simple camera settings on a relaxed walk through the old city.",
+    ],
+    bouldering: [
+      "Your first climb starts here",
+      "Small steps, a little courage, a big grin. Learn how to climb and land safely with other absolute beginners.",
+    ],
+    dance: [
+      "Find your feet. Feel the beat.",
+      "Shake off the nerves in a friendly introduction to contemporary dance. We will take it one easy step at a time.",
+    ],
+    coding: [
+      "Build your first tiny website",
+      "Turn a blank screen into something you made. Explore the basics of HTML and CSS in a relaxed creative workshop.",
+    ],
+    boardgames: [
+      "Good games, new faces",
+      "A friendly table, a good game and zero awkward introductions. We will teach the rules and help everyone settle in.",
+    ],
+  };
+  const current = seed();
+  for (const activity of db.activities) {
+    const old = previous[activity.id];
+    const next = current.activities.find(
+      (candidate) => candidate.id === activity.id,
+    );
+    if (!old || !next) continue;
+    if (activity.title === old[0]) activity.title = next.title;
+    if (activity.description === old[1])
+      activity.description = next.description;
+    if (
+      activity.id === "crochet" &&
+      activity.bring.length === 1 &&
+      activity.bring[0] === "Just yourself and a little curiosity"
+    )
+      activity.bring = [...next.bring];
+  }
+  const oldCrew = db.crews.find((crew) => crew.id === "creative");
+  const newCrew = current.crews.find((crew) => crew.id === "creative");
+  if (oldCrew && newCrew) {
+    if (oldCrew.title === "A little creative company")
+      oldCrew.title = newCrew.title;
+    if (
+      oldCrew.description ===
+      "Bring your curiosity and join an easy afternoon of painting together. All levels welcome, especially complete beginners."
+    )
+      oldCrew.description = newCrew.description;
+  }
 }

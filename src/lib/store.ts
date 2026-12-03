@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile, rename, rm } from "node:fs/promises";
 import path from "node:path";
-import { seed } from "./seed";
+import { seed, migrateDemoCopy } from "./seed";
 import type { Database } from "./types";
 export const demoEnabled = () => process.env.HOBLY_DEMO_MODE === "true";
 const dir = () =>
@@ -37,6 +37,7 @@ export async function transact<T>(
       if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e;
       db = seed();
     }
+    migrateDemoCopy(db);
     const result = await operation(db);
     const tmp = file + "." + process.pid + ".tmp";
     await writeFile(tmp, JSON.stringify(db, null, 2), { mode: 0o600 });

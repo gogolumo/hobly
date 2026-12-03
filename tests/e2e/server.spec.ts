@@ -70,7 +70,7 @@ test("create a crew, enforce capacity and process a moderation report", async ({
   await page.goto("/crews/create");
   await page.getByLabel("Your crew’s name").fill("A little test company");
   await page
-    .getByLabel("A little about your crew")
+    .getByLabel("About your crew")
     .fill("A demo painting crew meeting at a public studio in Antwerp.");
   await page
     .getByLabel("When", { exact: true })
@@ -136,7 +136,7 @@ test("registration creates a customer, CSRF is rejected, and demo payments stay 
     .getByLabel("Password", { exact: true })
     .fill("a-little-test-password");
   await page.getByLabel("Date of birth").fill("2004-01-15");
-  await page.getByRole("button", { name: "Start my little adventure" }).click();
+  await page.getByRole("button", { name: "Create account" }).click();
   await expect(
     page.getByRole("heading", { name: "Hello, Curious Tester." }),
   ).toBeVisible();

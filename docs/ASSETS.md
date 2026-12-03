@@ -31,18 +31,25 @@ Source URL pattern: `https://images.unsplash.com/PHOTO_ID?auto=format&fit=crop&w
 | Local file | Source photo ID |
 | --- | --- |
 | `pottery.webp` | `photo-1493106641515-6b5631de4bb9` |
-| `cooking-photo.webp` | `photo-1556911220-bff31c812dba` |
 | `painting.webp` | `photo-1460661419201-fd4cecdf8a8b` |
-| `crafts-photo.webp` | `photo-1452860606245-08befc0ff44b` |
 | `music-photo.webp` | `photo-1510915361894-db8b60106cb1` |
 | `yoga.webp` | `photo-1544367567-0f2fcb009e0b` |
 | `nature-photo.webp` | `photo-1441974231531-c6227db76b6e` |
 | `photography.webp` | `photo-1452587925148-ce544e77e70d` |
-| `climbing.webp` | `photo-1522163182402-834f871fd851` |
-| `dance.webp` | `photo-1508700115892-45ecd05ae2ad` |
 | `technology.webp` | `photo-1516321318423-f06f85e504b3` |
 | `social.webp` | `photo-1610890716171-6b1bb98ffd09` |
 | `running.webp` (retained alternate) | `photo-1552674605-db6ffd4facb5` |
+
+### Activity photo corrections (3 December 2026)
+
+The four files below replace imagery that did not show the advertised activity. They were downloaded from Pexels and resized to 1200 px WebP. The [Pexels licence](https://www.pexels.com/license/) allows website use and modification without required attribution. Credit and direct source links are retained here. These are illustrative stock photos, not Hobly partners, Antwerp venues, or booked participants; no endorsement is implied.
+
+| Local file | Source and author | Subject fit |
+| --- | --- | --- |
+| `dance.webp` | [Group of People Dancing in a Dance Studio](https://www.pexels.com/photo/group-of-people-dancing-in-a-dance-studio-6926598/) by Pavel Danilyuk | Group practising contemporary movement in a dance studio. |
+| `cooking-photo.webp` | [Woman Rolling Dough With Rolling Pin](https://www.pexels.com/photo/woman-rolling-dough-with-rolling-pin-10048680/) by Ron Lach | Hands rolling fresh pasta dough beside a pasta machine. |
+| `crafts-photo.webp` | [A Person Crocheting](https://www.pexels.com/photo/a-person-crocheting-7585547/) by Miriam Alonso | Hands using a crochet hook and yarn in process. |
+| `climbing.webp` | [Indoor Bouldering Climbing Gym Adventure](https://www.pexels.com/photo/indoor-bouldering-climbing-gym-adventure-40895422/) by Vitaly Gariev | People bouldering without ropes on low indoor walls. |
 
 ## Code-native brand assets
 
