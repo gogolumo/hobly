@@ -1,0 +1,56 @@
+[
+  {
+    "page": "home",
+    "profile": "Lighthouse default simulated mobile",
+    "version": "13.7.0",
+    "fetchTime": "2026-12-03T14:59:45.263Z",
+    "scores": {
+      "performance": 66,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "fcp": "0.6 s",
+      "lcp": "2.8 s",
+      "cls": "0.071",
+      "tbt": "1,510 ms"
+    }
+  },
+  {
+    "page": "discover",
+    "profile": "Lighthouse default simulated mobile",
+    "version": "13.7.0",
+    "fetchTime": "2026-12-03T14:59:52.542Z",
+    "scores": {
+      "performance": 100,
+      "accessibility": 98,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "fcp": "0.6 s",
+      "lcp": "0.6 s",
+      "cls": "0.001",
+      "tbt": "10 ms"
+    }
+  },
+  {
+    "page": "activity",
+    "profile": "Lighthouse default simulated mobile",
+    "version": "13.7.0",
+    "fetchTime": "2026-12-03T14:59:58.074Z",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "fcp": "0.6 s",
+      "lcp": "1.5 s",
+      "cls": "0",
+      "tbt": "10 ms"
+    }
+  }
+]

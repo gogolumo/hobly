@@ -1,0 +1,208 @@
+{
+  "capturedAt": "2026-12-03T15:03:37.867Z",
+  "viewports": [
+    {
+      "viewport": "1440 × 900",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "brokenImages": [],
+      "sectionOrder": [
+        "explore-section",
+        "bundle-section",
+        "crew-section"
+      ],
+      "ctaCount": 2
+    },
+    {
+      "viewport": "1280 × 800",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "brokenImages": [],
+      "sectionOrder": [
+        "explore-section",
+        "bundle-section",
+        "crew-section"
+      ],
+      "ctaCount": 2
+    },
+    {
+      "viewport": "768 × 1024",
+      "width": 768,
+      "scrollWidth": 768,
+      "brokenImages": [],
+      "sectionOrder": [
+        "explore-section",
+        "bundle-section",
+        "crew-section"
+      ],
+      "ctaCount": 2
+    },
+    {
+      "viewport": "430 × 932",
+      "width": 430,
+      "scrollWidth": 430,
+      "brokenImages": [],
+      "sectionOrder": [
+        "bundle-section",
+        "explore-section",
+        "crew-section"
+      ],
+      "ctaCount": 2
+    },
+    {
+      "viewport": "390 × 844",
+      "width": 390,
+      "scrollWidth": 390,
+      "brokenImages": [],
+      "sectionOrder": [
+        "bundle-section",
+        "explore-section",
+        "crew-section"
+      ],
+      "ctaCount": 2
+    },
+    {
+      "viewport": "360 × 800",
+      "width": 360,
+      "scrollWidth": 360,
+      "brokenImages": [],
+      "sectionOrder": [
+        "bundle-section",
+        "explore-section",
+        "crew-section"
+      ],
+      "ctaCount": 2
+    }
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "h1": "Turn curiosity\ninto a hobby."
+    },
+    {
+      "route": "/discover",
+      "status": 200,
+      "h1": "Find your next little thing."
+    },
+    {
+      "route": "/discover/art",
+      "status": 200,
+      "h1": "Art & Creative"
+    },
+    {
+      "route": "/search?q=pasta",
+      "status": 200,
+      "h1": "Find your next little thing."
+    },
+    {
+      "route": "/activities/pottery",
+      "status": 200,
+      "h1": "A little clay, a lot of possibility"
+    },
+    {
+      "route": "/bundles",
+      "status": 200,
+      "h1": "A little bit of everything."
+    },
+    {
+      "route": "/bundles/build",
+      "status": 200,
+      "h1": "Make it your kind of bundle."
+    },
+    {
+      "route": "/crews",
+      "status": 200,
+      "h1": "Find your kind of people."
+    },
+    {
+      "route": "/crews/creative",
+      "status": 200,
+      "h1": "A little creative company"
+    },
+    {
+      "route": "/crews/create",
+      "status": 200,
+      "h1": "A little hello first."
+    },
+    {
+      "route": "/checkout",
+      "status": 200,
+      "h1": "Your next chapter is still open."
+    },
+    {
+      "route": "/bookings",
+      "status": 200,
+      "h1": "A little hello first."
+    },
+    {
+      "route": "/favorites",
+      "status": 200,
+      "h1": "Your saved little possibilities."
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "h1": "Good thingsstart witha little hello."
+    },
+    {
+      "route": "/register",
+      "status": 200,
+      "h1": "Good thingsstart witha little hello."
+    },
+    {
+      "route": "/profile",
+      "status": 200,
+      "h1": "A little hello first."
+    },
+    {
+      "route": "/providers",
+      "status": 200,
+      "h1": "Their first try. Your next regular."
+    },
+    {
+      "route": "/provider/dashboard",
+      "status": 200,
+      "h1": "A little hello first."
+    },
+    {
+      "route": "/admin",
+      "status": 200,
+      "h1": "A little hello first."
+    },
+    {
+      "route": "/about",
+      "status": 200,
+      "h1": "More doing. More you."
+    },
+    {
+      "route": "/help",
+      "status": 200,
+      "h1": "You bring the questions."
+    },
+    {
+      "route": "/privacy",
+      "status": 200,
+      "h1": "Your details, handled with care."
+    },
+    {
+      "route": "/terms",
+      "status": 200,
+      "h1": "The small print, simply."
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "h1": "Let’s start with hello."
+    }
+  ],
+  "pageErrors": [],
+  "expectedOfflineErrors": [],
+  "failedRequests": [],
+  "offlineFallback": "A little pause\nin the adventure.",
+  "webkitMobileOverflow": false,
+  "largeTextAt360": {
+    "overflow": false,
+    "textWithinHero": true
+  }
+}

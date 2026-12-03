@@ -1,0 +1,1009 @@
+[
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "cat.color",
+      "wcag2aa",
+      "wcag143",
+      "TTv5",
+      "TT13.c",
+      "EN-301-549",
+      "EN-9.1.4.3",
+      "ACT",
+      "RGAAv4",
+      "RGAA-3.2.1"
+    ],
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    "nodes": [
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#d24400",
+              "bgColor": "#fff1d6",
+              "contrastRatio": 4.11,
+              "fontSize": "9.8pt (13px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<a class=\"button cream \" href=\"/bundles/build\">",
+                "target": [
+                  ".cream.button[href$=\"build\"]"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 4.11 (foreground color: #d24400, background color: #fff1d6, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a class=\"button cream \" href=\"/bundles/build\">",
+        "target": [
+          ".cream.button[href$=\"build\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #d24400, background color: #fff1d6, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#fff1d6",
+              "bgColor": "#ff5500",
+              "contrastRatio": 2.87,
+              "fontSize": "8.3pt (11px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<a class=\"button orange \" href=\"/bundles/build\">",
+                "target": [
+                  ".orange"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.87 (foreground color: #fff1d6, background color: #ff5500, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a class=\"button orange \" href=\"/bundles/build\">",
+        "target": [
+          ".orange"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.87 (foreground color: #fff1d6, background color: #ff5500, font size: 8.3pt (11px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#ff5500",
+              "bgColor": "#fff1d6",
+              "contrastRatio": 2.87,
+              "fontSize": "15.8pt (21px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<div class=\"bundle-badge\"><span>3 hobbies.<br>1 curious you.</span><span class=\"badge-star\">✳</span></div>",
+                "target": [
+                  ".bundle-badge"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.87 (foreground color: #ff5500, background color: #fff1d6, font size: 15.8pt (21px), font weight: bold). Expected contrast ratio of 3:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<span>3 hobbies.<br>1 curious you.</span>",
+        "target": [
+          ".bundle-badge > span:nth-child(1)"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.87 (foreground color: #ff5500, background color: #fff1d6, font size: 15.8pt (21px), font weight: bold). Expected contrast ratio of 3:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#8a7767",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 4.05,
+              "fontSize": "5.3pt (7px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 4.05 (foreground color: #8a7767, background color: #fff8ee, font size: 5.3pt (7px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<span class=\"eyebrow\">GOOD THINGS ARE BETTER TOGETHER</span>",
+        "target": [
+          ".crew-intro > .eyebrow"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.05 (foreground color: #8a7767, background color: #fff8ee, font size: 5.3pt (7px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#77746a",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 4.43,
+              "fontSize": "6.0pt (8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 4.43 (foreground color: #77746a, background color: #fff8ee, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<span class=\"subtle-note\">18+ · Demo communities</span>",
+        "target": [
+          ".subtle-note"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.43 (foreground color: #77746a, background color: #fff8ee, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#8d7f6d",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.69,
+              "fontSize": "6.8pt (9px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.69 (foreground color: #8d7f6d, background color: #fff8ee, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<span class=\"eyebrow\">SMALL STEPS. GREAT STORIES.</span>",
+        "target": [
+          ".section-heading > div > .eyebrow"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #8d7f6d, background color: #fff8ee, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#797369",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 4.45,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 4.45 (foreground color: #797369, background color: #fff8ee, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<p>Find a beginner-friendly experience that makes you think “why not?”</p>",
+        "target": [
+          ".how-grid > div:nth-child(1) > p"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.45 (foreground color: #797369, background color: #fff8ee, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#797369",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 4.45,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 4.45 (foreground color: #797369, background color: #fff8ee, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<p>Read your First-Try Card, choose a date, and know exactly what to bring.</p>",
+        "target": [
+          ".how-grid > div:nth-child(2) > p"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.45 (foreground color: #797369, background color: #fff8ee, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#797369",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 4.45,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 4.45 (foreground color: #797369, background color: #fff8ee, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<p>Come solo or meet an 18+ crew. No experience needed. Just a little curiosity.</p>",
+        "target": [
+          "div:nth-child(3) > p"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.45 (foreground color: #797369, background color: #fff8ee, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#fff1d6",
+              "bgColor": "#ff5500",
+              "contrastRatio": 2.87,
+              "fontSize": "6.0pt (8px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<section class=\"newsletter\">",
+                "target": [
+                  ".newsletter"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.87 (foreground color: #fff1d6, background color: #ff5500, font size: 6.0pt (8px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<span class=\"eyebrow\">LESS SCROLLING. MORE DOING.</span>",
+        "target": [
+          ".newsletter > div > .eyebrow"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.87 (foreground color: #fff1d6, background color: #ff5500, font size: 6.0pt (8px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#fff1d6",
+              "bgColor": "#ff5500",
+              "contrastRatio": 2.87,
+              "fontSize": "30.8pt (41px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "3:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<section class=\"newsletter\">",
+                "target": [
+                  ".newsletter"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.87 (foreground color: #fff1d6, background color: #ff5500, font size: 30.8pt (41px), font weight: bold). Expected contrast ratio of 3:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<h2>What will you try next?</h2>",
+        "target": [
+          ".newsletter > div > h2"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.87 (foreground color: #fff1d6, background color: #ff5500, font size: 30.8pt (41px), font weight: bold). Expected contrast ratio of 3:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#ffe1c1",
+              "bgColor": "#ff5500",
+              "contrastRatio": 2.56,
+              "fontSize": "9.0pt (12px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<section class=\"newsletter\">",
+                "target": [
+                  ".newsletter"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.56 (foreground color: #ffe1c1, background color: #ff5500, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<p>Good things begin with a little “why not”.</p>",
+        "target": [
+          ".newsletter > div > p"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.56 (foreground color: #ffe1c1, background color: #ff5500, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#d24400",
+              "bgColor": "#fff1d6",
+              "contrastRatio": 4.11,
+              "fontSize": "9.8pt (13px)",
+              "fontWeight": "bold",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<a class=\"button cream \" href=\"/discover\">",
+                "target": [
+                  ".cream.button[href$=\"discover\"]"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 4.11 (foreground color: #d24400, background color: #fff1d6, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a class=\"button cream \" href=\"/discover\">",
+        "target": [
+          ".cream.button[href$=\"discover\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.11 (foreground color: #d24400, background color: #fff1d6, font size: 9.8pt (13px), font weight: bold). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#9b8669",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.31,
+              "fontSize": "8.3pt (11px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.31 (foreground color: #9b8669, background color: #fff8ee, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<p>A little curiosity.<br>A whole lot of possibility.</p>",
+        "target": [
+          ".footer-top > div:nth-child(1) > p"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.31 (foreground color: #9b8669, background color: #fff8ee, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#a49073",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 2.92,
+              "fontSize": "6.8pt (9px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.92 (foreground color: #a49073, background color: #fff8ee, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<span class=\"location-label\">",
+        "target": [
+          ".location-label"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.92 (foreground color: #a49073, background color: #fff8ee, font size: 6.8pt (9px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#9c876b",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.26,
+              "fontSize": "7.5pt (10px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/discover\">Discover hobbies</a>",
+        "target": [
+          ".footer-links > div:nth-child(1) > a[href$=\"discover\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#9c876b",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.26,
+              "fontSize": "7.5pt (10px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/bundles\">Discovery Bundles</a>",
+        "target": [
+          ".footer-links > div:nth-child(1) > a[href$=\"bundles\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#9c876b",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.26,
+              "fontSize": "7.5pt (10px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/crews\">Find a crew · 18+</a>",
+        "target": [
+          ".footer-links > div:nth-child(1) > a[href$=\"crews\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#9c876b",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.26,
+              "fontSize": "7.5pt (10px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/about\">Our story</a>",
+        "target": [
+          "div:nth-child(2) > a[href$=\"about\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#9c876b",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.26,
+              "fontSize": "7.5pt (10px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/providers\">For providers</a>",
+        "target": [
+          "a[href$=\"providers\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#9c876b",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.26,
+              "fontSize": "7.5pt (10px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/contact\">Get in touch</a>",
+        "target": [
+          "a[href$=\"contact\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#9c876b",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.26,
+              "fontSize": "7.5pt (10px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/help\">Help &amp; FAQs</a>",
+        "target": [
+          "a[href$=\"help\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#9c876b",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.26,
+              "fontSize": "7.5pt (10px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/bookings\">My bookings</a>",
+        "target": [
+          "a[href$=\"bookings\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#9c876b",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 3.26,
+              "fontSize": "7.5pt (10px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/favorites\">Saved hobbies</a>",
+        "target": [
+          "a[href$=\"favorites\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.26 (foreground color: #9c876b, background color: #fff8ee, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#aa9679",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 2.71,
+              "fontSize": "6.0pt (8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.71 (foreground color: #aa9679, background color: #fff8ee, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<span>© <!-- -->2026<!-- --> Hobly. Stay curious.</span>",
+        "target": [
+          ".footer-bottom > span:nth-child(1)"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.71 (foreground color: #aa9679, background color: #fff8ee, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#aa9679",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 2.71,
+              "fontSize": "5.3pt (7px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.71 (foreground color: #aa9679, background color: #fff8ee, font size: 5.3pt (7px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<span class=\"demo-label\">LOCAL DEMO · No real payments or partners</span>",
+        "target": [
+          ".demo-label"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.71 (foreground color: #aa9679, background color: #fff8ee, font size: 5.3pt (7px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#aa9679",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 2.71,
+              "fontSize": "6.0pt (8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.71 (foreground color: #aa9679, background color: #fff8ee, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/privacy\">Privacy</a>",
+        "target": [
+          "a[href$=\"privacy\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.71 (foreground color: #aa9679, background color: #fff8ee, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#aa9679",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 2.71,
+              "fontSize": "6.0pt (8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.71 (foreground color: #aa9679, background color: #fff8ee, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<a href=\"/terms\">Terms</a>",
+        "target": [
+          "a[href$=\"terms\"]"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.71 (foreground color: #aa9679, background color: #fff8ee, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#aa9679",
+              "bgColor": "#fff8ee",
+              "contrastRatio": 2.71,
+              "fontSize": "6.0pt (8px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<body>",
+                "target": [
+                  "body"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.71 (foreground color: #aa9679, background color: #fff8ee, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<span>English · EUR €</span>",
+        "target": [
+          ".footer-bottom > div > span"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.71 (foreground color: #aa9679, background color: #fff8ee, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+      }
+    ]
+  }
+]
