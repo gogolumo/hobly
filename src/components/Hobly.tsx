@@ -555,60 +555,91 @@ function Home() {
       <section className="how-section">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">SMALL STEPS. GREAT STORIES.</span>
-            <h2>Your next chapter starts small.</h2>
+            <span className="eyebrow">A LITTLE CURIOSITY GOES A LONG WAY</span>
+            <h2>Try something. See what sticks.</h2>
           </div>
           <Link className="text-link" href="/about">
-            Get to know Hobly <Arrow />
+            How Hobly works <Arrow />
           </Link>
         </div>
         <div className="how-grid">
           {[
             [
               "01",
-              "Choose a hobby",
-              "Find a beginner-friendly experience that makes you think “why not?”",
+              "Follow a little curiosity",
+              "Browse beginner-friendly activities. Pick the one you keep coming back to.",
+              "pottery",
+              "/discover",
               Compass,
             ],
             [
               "02",
               "Make it a first try",
-              "Read your First-Try Card, choose a date, and know exactly what to bring.",
+              "Choose a date. Your First-Try Card tells you what to bring and what to expect.",
+              "cooking-photo",
+              "/activities/pasta",
               CalendarDays,
             ],
             [
               "03",
               "Show up as yourself",
-              "Come solo or meet an 18+ crew. No experience needed.",
+              "Go solo or find an 18+ crew. Everyone starts somewhere.",
+              "crew-creative",
+              "/crews",
               Sparkles,
             ],
-          ].map(([n, title, text, Icon]) => {
+          ].map(([n, title, description, photo, href, Icon]) => {
             const I = Icon as typeof Compass;
             return (
-              <div key={String(n)}>
-                <div className="step-top">
+              <Link className="how-card" href={String(href)} key={String(n)}>
+                <div className="how-card-image">
+                  <img
+                    src={asset(String(photo))}
+                    alt=""
+                    width={600}
+                    height={400}
+                    loading="lazy"
+                  />
                   <span>{String(n)}</span>
-                  <I />
                 </div>
-                <h3>{String(title)}</h3>
-                <p>{String(text)}</p>
-              </div>
+                <div className="how-card-copy">
+                  <I size={21} />
+                  <h3>{String(title)}</h3>
+                  <p>{String(description)}</p>
+                  <span className="how-card-arrow" aria-hidden="true">
+                    <Arrow size={19} />
+                  </span>
+                </div>
+              </Link>
             );
           })}
         </div>
       </section>
       <section className="newsletter">
         <div>
-          <span className="eyebrow">LESS SCROLLING. MORE DOING.</span>
-          <h2>What will you try next?</h2>
-          <p>Start with something you want to try.</p>
+          <span className="eyebrow">THE FUN PART STARTS HERE</span>
+          <h2>Make room for a new favourite.</h2>
+          <p>Pick a first try that sounds like you. The rest can wait.</p>
         </div>
         <ButtonLink href="/discover" variant="cream">
-          Find your first try <Arrow />
+          Explore hobbies <Arrow />
         </ButtonLink>
-        <span className="newsletter-flower" aria-hidden="true">
-          ✳
-        </span>
+        <div className="newsletter-art" aria-hidden="true">
+          <img
+            src={asset("crafts")}
+            alt=""
+            width={240}
+            height={240}
+            loading="lazy"
+          />
+          <img
+            src={asset("art")}
+            alt=""
+            width={240}
+            height={240}
+            loading="lazy"
+          />
+        </div>
       </section>
     </div>
   );
@@ -2892,37 +2923,117 @@ function Profile() {
   const router = useRouter();
   const u = state.user;
   if (!u) return <SignInGate />;
+  const upcoming = state.bookings.filter(
+    (booking) => booking.userId === u.id && booking.status === "confirmed",
+  ).length;
   return (
     <div className="page-wrap profile-page">
-      <PageIntro
-        eyebrow="YOUR ACCOUNT"
-        title={`Hello, ${u.name}.`}
-        description="Manage your bookings and saved hobbies."
-      />
+      <section className="profile-stage">
+        <div className="profile-stage-copy">
+          <span className="eyebrow">YOUR LITTLE CORNER OF HOBLY</span>
+          <h1>Hello, {u.name}.</h1>
+          <p>
+            Good things start with trying. Your plans, favourites and next
+            little adventures live here.
+          </p>
+        </div>
+        <div className="profile-stage-art" aria-hidden="true">
+          <img
+            className="profile-stage-paint"
+            src={asset("art")}
+            alt=""
+            width={270}
+            height={270}
+          />
+          <img
+            className="profile-stage-yarn"
+            src={asset("crafts")}
+            alt=""
+            width={235}
+            height={235}
+          />
+          <span className="profile-stage-scribble">✳</span>
+        </div>
+      </section>
       <div className="profile-layout">
         <div className="profile-summary">
-          <span className="avatar large">{u.name[0]}</span>
-          <h2>{u.name}</h2>
-          <p>{u.email}</p>
+          <div className="profile-summary-person">
+            <span className="avatar large">{u.name[0]}</span>
+            <div>
+              <span className="eyebrow">YOUR PROFILE</span>
+              <h2>{u.name}</h2>
+              <p>{u.email}</p>
+            </div>
+          </div>
           <span className="status-badge">{u.role} · demo profile</span>
+          <div className="profile-snapshot" aria-label="Your activity">
+            <div>
+              <strong>{upcoming}</strong>
+              <span>
+                Upcoming
+                <br />
+                bookings
+              </span>
+            </div>
+            <div>
+              <strong>{u.favorites.length}</strong>
+              <span>
+                Saved
+                <br />
+                hobbies
+              </span>
+            </div>
+          </div>
+          <span className="profile-links-label eyebrow">
+            A GOOD PLACE TO GO NEXT
+          </span>
           <div className="profile-nav">
             {[
-              ["My bookings", "/bookings", CalendarDays],
-              ["Saved hobbies", "/favorites", Heart],
-              ["Find a crew · 18+", "/crews", Users],
+              [
+                "My bookings",
+                "See your plans and dates",
+                "/bookings",
+                CalendarDays,
+              ],
+              [
+                "Saved hobbies",
+                "The things that caught your eye",
+                "/favorites",
+                Heart,
+              ],
+              ["Find a crew · 18+", "Try something together", "/crews", Users],
               ...(u.role === "provider"
-                ? [["Provider dashboard", "/provider/dashboard", Package]]
+                ? [
+                    [
+                      "Provider dashboard",
+                      "Manage your activities",
+                      "/provider/dashboard",
+                      Package,
+                    ],
+                  ]
                 : []),
               ...(u.role === "admin"
-                ? [["Moderation dashboard", "/admin", ShieldCheck]]
+                ? [
+                    [
+                      "Moderation dashboard",
+                      "Review demo activity",
+                      "/admin",
+                      ShieldCheck,
+                    ],
+                  ]
                 : []),
-            ].map(([label, href, Icon]) => {
+            ].map(([label, description, href, Icon]) => {
               const I = Icon as typeof Heart;
               return (
                 <Link key={String(href)} href={String(href)}>
-                  <I size={18} />
-                  {String(label)}
-                  <Arrow />
+                  <span className="profile-nav-icon">
+                    <I size={19} />
+                  </span>
+                  <span className="profile-nav-copy">
+                    <strong>{String(label)}</strong>
+                    <small>{String(description)}</small>
+                  </span>
+                  <Arrow size={17} />
                 </Link>
               );
             })}
@@ -2953,7 +3064,22 @@ function Profile() {
               .catch(() => {});
           }}
         >
-          <h2>Your details</h2>
+          <div className="profile-form-head">
+            <div>
+              <span className="eyebrow">THE ESSENTIALS</span>
+              <h2>Your details.</h2>
+              <p>
+                Keep your name up to date. The rest stays with your account.
+              </p>
+            </div>
+            <img
+              src={asset("nature")}
+              alt=""
+              width={100}
+              height={100}
+              aria-hidden="true"
+            />
+          </div>
           <label>
             Your name
             <input
@@ -3599,7 +3725,156 @@ const info: Record<
     ],
   },
 };
+function AboutPage() {
+  return (
+    <div className="page-wrap about-page">
+      <section className="about-hero">
+        <div className="about-hero-copy">
+          <span className="eyebrow">ABOUT HOBLY · ANTWERP</span>
+          <h1>
+            More doing.
+            <br />
+            <span>More you.</span>
+          </h1>
+          <p>
+            For the hobby you have been meaning to try, the people you might
+            meet, and the good stories that start with showing up.
+          </p>
+          <ButtonLink href="/discover" variant="cream">
+            Find your first try <Arrow />
+          </ButtonLink>
+        </div>
+        <div className="about-hero-art" aria-hidden="true">
+          <div className="about-hero-photo">
+            <img src={asset("crew-creative")} alt="" width={900} height={600} />
+          </div>
+          <img
+            className="about-hero-torus"
+            src={asset("hobly-torus-3d")}
+            alt=""
+            width={420}
+            height={420}
+          />
+          <span className="about-hero-sticker">
+            GO ON.
+            <br />
+            GIVE IT
+            <br />A TRY.
+          </span>
+        </div>
+      </section>
+      <section className="about-manifesto">
+        <span className="eyebrow">WHAT WE BELIEVE</span>
+        <h2>The first time should feel like an invitation.</h2>
+        <p>
+          Hobly brings beginner-friendly activities, clear prices, available
+          dates and practical details into one place. You choose the thing that
+          sounds fun; we help make the first step feel easier.
+        </p>
+        <img
+          src={asset("nature")}
+          alt=""
+          width={160}
+          height={160}
+          aria-hidden="true"
+        />
+      </section>
+      <section className="about-path">
+        <div className="about-path-heading">
+          <span className="eyebrow">HOW IT WORKS</span>
+          <h2>Start with a little curiosity.</h2>
+        </div>
+        <div className="about-path-grid">
+          <article>
+            <img
+              src={asset("pottery")}
+              alt="Hands shaping clay on a pottery wheel"
+              width={620}
+              height={440}
+              loading="lazy"
+            />
+            <div>
+              <span>01 · EXPLORE</span>
+              <h3>Find your thing.</h3>
+              <p>
+                Browse activities made approachable for beginners. Each listing
+                shows what you need to know before you go.
+              </p>
+            </div>
+          </article>
+          <article>
+            <img
+              src={asset("cooking-photo")}
+              alt="Hands preparing fresh pasta"
+              width={620}
+              height={440}
+              loading="lazy"
+            />
+            <div>
+              <span>02 · BOOK</span>
+              <h3>Make it a first try.</h3>
+              <p>
+                Read your First-Try Card, pick a date and see what to bring.
+                Bookings on this site are a demo.
+              </p>
+            </div>
+          </article>
+          <article>
+            <img
+              src={asset("crew-running")}
+              alt="Three friends jogging together"
+              width={620}
+              height={440}
+              loading="lazy"
+            />
+            <div>
+              <span>03 · SHOW UP</span>
+              <h3>Come as you are.</h3>
+              <p>
+                Go solo or find an 18+ crew if you want company. No experience
+                required.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section className="about-bundle">
+        <div className="about-bundle-art" aria-hidden="true">
+          <img
+            src={asset("bundle")}
+            alt=""
+            width={900}
+            height={600}
+            loading="lazy"
+          />
+        </div>
+        <div className="about-bundle-copy">
+          <span className="eyebrow">THREE WAYS IN. ONE BUNDLE.</span>
+          <h2>Why stop at one?</h2>
+          <p>
+            Build your own mix of three different hobbies. Discovery gives you
+            one session per hobby for €39.99. Extended gives you two sessions
+            per hobby for €74.99.
+          </p>
+          <ButtonLink href="/bundles/build">
+            Build your bundle <Arrow />
+          </ButtonLink>
+        </div>
+      </section>
+      <div className="about-demo-note">
+        <ShieldCheck size={23} />
+        <p>
+          <strong>A note about this version.</strong> Hobly is a local
+          prototype. Activities, crews, providers, availability and bookings
+          shown here are demonstration data. There are no confirmed commercial
+          partners or live payments.
+        </p>
+      </div>
+    </div>
+  );
+}
 function InfoPage({ name }: { name: string }) {
+  if (name === "about") return <AboutPage />;
   const data = info[name] || info.about;
   return (
     <div className="page-wrap info-page">

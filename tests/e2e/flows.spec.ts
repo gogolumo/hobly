@@ -288,10 +288,31 @@ test("favourites, profile login and logout persist correctly", async ({
     .click();
   await page.goto("/profile");
   await page.getByRole("button", { name: "Sign out", exact: true }).click();
+  await expect(page).toHaveURL(/\/$/);
   await page.goto("/profile");
   await expect(
     page.getByRole("heading", { name: "Sign in to continue." }),
   ).toBeVisible();
+});
+test("Hobly story and account shortcuts lead to the right places", async ({
+  page,
+}) => {
+  await page.request.post("/api/action", {
+    data: { action: "demoLogin", input: { id: "customer" } },
+  });
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { name: /More doing/ })).toBeVisible();
+  await page.getByRole("link", { name: "Find your first try" }).click();
+  await expect(page).toHaveURL(/\/discover$/);
+  await page.goto("/");
+  await page.locator(".how-card").first().click();
+  await expect(page).toHaveURL(/\/discover$/);
+  await page.goto("/profile");
+  await page
+    .locator(".profile-nav")
+    .getByRole("link", { name: /Saved hobbies/ })
+    .click();
+  await expect(page).toHaveURL(/\/favorites$/);
 });
 test("filters roundtrip in URL, empty states, dialogs and 404 work", async ({
   page,
