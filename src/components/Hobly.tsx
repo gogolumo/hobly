@@ -945,18 +945,36 @@ function Discover({
           )}
         </button>
       </div>
-      <div className="filter-categories">
-        {[["", "All hobbies"], ...categories.map((c) => [c.id, c.name])].map(
-          ([id, name]) => (
-            <Link
-              className={"chip " + (cat === id ? "selected" : "")}
-              key={id}
-              href={id ? "/discover/" + id : "/discover"}
+      <div
+        className="filter-categories discover-category-rail"
+        aria-label="Browse categories"
+      >
+        <Link
+          className={!cat ? "selected" : ""}
+          href="/discover"
+          aria-current={!cat ? "page" : undefined}
+        >
+          <span className="discover-category-icon all">
+            <Compass size={19} />
+          </span>
+          <span>All hobbies</span>
+        </Link>
+        {categories.map((category) => (
+          <Link
+            className={cat === category.id ? "selected" : ""}
+            key={category.id}
+            href={"/discover/" + category.id}
+            aria-current={cat === category.id ? "page" : undefined}
+          >
+            <span
+              className="discover-category-icon"
+              style={{ backgroundColor: category.color }}
             >
-              {name}
-            </Link>
-          ),
-        )}
+              <img src={asset(category.image)} alt="" width={48} height={48} />
+            </span>
+            <span>{category.name}</span>
+          </Link>
+        ))}
       </div>
       {filters && (
         <div className="filters-panel">
@@ -1500,9 +1518,30 @@ function BundleBuilder() {
     if (JSON.stringify(clean) !== JSON.stringify(picks)) setPicks(clean);
   }, [state.activities, state.availability, restored, kind, validPicks, picks]);
   const [filter, setFilter] = useState("");
+  const [query, setQuery] = useState("");
   const [choosing, setChoosing] = useState<Activity | null>(null);
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const count = Object.keys(picks).length;
   const needed = kind === "extended" ? 2 : 1;
+  const filteredActivities = state.activities.filter(
+    (activity) =>
+      activity.status === "published" &&
+      (!filter || activity.category === filter) &&
+      (!query ||
+        `${activity.hobby} ${activity.title} ${activity.district}`
+          .toLowerCase()
+          .includes(query.trim().toLowerCase())),
+  );
+  function removePick(id: string) {
+    const next = { ...picks };
+    delete next[id];
+    setPicks(next);
+  }
+  function scrollToCatalog() {
+    document
+      .getElementById("builder-choices")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
   function chooseKind(nextKind: "discovery" | "extended") {
     if (nextKind === kind) return;
     localStorage.setItem(draftKey(kind), JSON.stringify(picks));
@@ -1537,62 +1576,136 @@ function BundleBuilder() {
   }
   return (
     <div className="page-wrap builder-page">
-      <PageIntro
-        eyebrow="BUILD YOUR BUNDLE"
-        title="Pick your three."
-        description={
-          kind === "discovery"
-            ? "Three different hobbies. One price. No membership."
-            : "Three different hobbies. Two sessions per hobby. One price. No membership."
-        }
-      />
+      <section className="builder-intro">
+        <div className="builder-intro-copy">
+          <Link href="/bundles" className="builder-back">
+            <ArrowLeft size={15} /> Bundles
+          </Link>
+          <span className="eyebrow">THREE ACTIVITIES · ANTWERP</span>
+          <h1>Build your bundle.</h1>
+          <p>
+            Choose three different activities and book the dates that work for
+            you.
+          </p>
+          <span className="builder-intro-price">
+            {money(pricing[kind])}{" "}
+            <span>· {needed * 3} sessions · no membership</span>
+          </span>
+        </div>
+        <div className="builder-intro-art" aria-hidden="true">
+          <img
+            className="builder-intro-photo photo-one"
+            src={asset("pottery")}
+            alt=""
+            width={300}
+            height={300}
+          />
+          <img
+            className="builder-intro-photo photo-two"
+            src={asset("cooking-photo")}
+            alt=""
+            width={300}
+            height={300}
+          />
+          <img
+            className="builder-intro-photo photo-three"
+            src={asset("crafts-photo")}
+            alt=""
+            width={300}
+            height={300}
+          />
+          <span className="builder-intro-number">03</span>
+        </div>
+      </section>
+      <div className="bundle-type-switch" role="group" aria-label="Bundle type">
+        <button
+          className={kind === "discovery" ? "selected" : ""}
+          aria-pressed={kind === "discovery"}
+          onClick={() => chooseKind("discovery")}
+        >
+          <span className="bundle-option-name">Discovery</span>
+          <span className="bundle-option-meta">
+            One session per activity · 3 visits
+          </span>
+          <strong>{money(pricing.discovery)}</strong>
+        </button>
+        <button
+          className={kind === "extended" ? "selected" : ""}
+          aria-pressed={kind === "extended"}
+          onClick={() => chooseKind("extended")}
+        >
+          <span className="bundle-option-name">Extended</span>
+          <span className="bundle-option-meta">
+            Two sessions per activity · 6 visits
+          </span>
+          <strong>{money(pricing.extended)}</strong>
+        </button>
+      </div>
       <div className="builder-layout">
         <div>
-          <div
-            className="bundle-type-switch"
-            role="group"
-            aria-label="Bundle type"
-          >
-            <button
-              className={kind === "discovery" ? "selected" : ""}
-              aria-pressed={kind === "discovery"}
-              onClick={() => chooseKind("discovery")}
-            >
-              Discovery <span>3 visits · €39.99</span>
-            </button>
-            <button
-              className={kind === "extended" ? "selected" : ""}
-              aria-pressed={kind === "extended"}
-              onClick={() => chooseKind("extended")}
-            >
-              Extended <span>6 visits · €74.99</span>
-            </button>
+          <div className="builder-catalog-head">
+            <div>
+              <span className="eyebrow">THE ACTIVITIES</span>
+              <h2>Explore the lineup</h2>
+            </div>
+            <span>{filteredActivities.length} available</span>
           </div>
-          <div className="filter-categories">
+          <div className="builder-search">
+            <Search size={20} />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search activities or neighbourhoods"
+              aria-label="Search bundle activities"
+            />
+            {query && (
+              <button aria-label="Clear search" onClick={() => setQuery("")}>
+                <X size={17} />
+              </button>
+            )}
+          </div>
+          <div className="builder-categories" aria-label="Activity categories">
             <button
-              className={"chip " + (!filter ? "selected" : "")}
+              className={!filter ? "active" : ""}
+              aria-pressed={!filter}
               onClick={() => setFilter("")}
             >
-              All hobbies
+              <span className="builder-category-icon all">
+                <Compass size={18} />
+              </span>
+              <span>All</span>
             </button>
-            {categories.slice(0, 6).map((c) => (
+            {categories.map((category) => (
               <button
-                className={"chip " + (filter === c.id ? "selected" : "")}
-                key={c.id}
-                onClick={() => setFilter(c.id)}
+                className={filter === category.id ? "active" : ""}
+                aria-pressed={filter === category.id}
+                key={category.id}
+                onClick={() => setFilter(category.id)}
               >
-                {c.name}
+                <span
+                  className="builder-category-icon"
+                  style={{ backgroundColor: category.color }}
+                >
+                  <img
+                    src={asset(category.image)}
+                    alt=""
+                    width={34}
+                    height={34}
+                  />
+                </span>
+                <span>{category.name}</span>
               </button>
             ))}
           </div>
           <div className="builder-grid" id="builder-choices">
-            {state.activities
-              .filter(
-                (a) =>
-                  a.status === "published" &&
-                  (!filter || a.category === filter),
-              )
-              .map((a) => (
+            {filteredActivities.map((a) => {
+              const nextSession = a.sessions.find(
+                (session) =>
+                  new Date(session.start).getTime() > Date.now() &&
+                  (state.availability[session.id] ?? session.capacity) > 0,
+              );
+              return (
                 <article
                   className={"builder-card " + (picks[a.id] ? "picked" : "")}
                   key={a.id}
@@ -1607,47 +1720,81 @@ function BundleBuilder() {
                     />
                     {picks[a.id] && (
                       <span className="picked-check">
-                        <Check size={19} />
+                        <Check size={17} /> In your bundle
                       </span>
                     )}
                   </div>
                   <div className="builder-card-body">
                     <span className="eyebrow">
-                      {a.district} · {a.minAge}+
+                      {a.district} · Ages {a.minAge}+
                     </span>
                     <h3>{a.hobby}</h3>
-                    <p>
-                      {a.duration} min · {a.language}
+                    <p className="builder-card-facts">
+                      {a.duration} min · {a.language} ·{" "}
+                      {nextSession
+                        ? `Next: ${dateLabel(nextSession.start, true)}`
+                        : "No dates available"}
                     </p>
-                    <button
-                      className={
-                        "button full " + (picks[a.id] ? "outline" : "orange")
-                      }
-                      disabled={!picks[a.id] && count >= 3}
-                      onClick={() => setChoosing(a)}
-                    >
-                      {picks[a.id]
-                        ? "Change dates"
-                        : count >= 3
-                          ? "Bundle full"
-                          : "Choose hobby"}
-                      {picks[a.id] ? (
-                        <CalendarDays size={16} />
-                      ) : (
-                        <Plus size={16} />
-                      )}
-                    </button>
+                    <div className="builder-card-actions">
+                      <Link
+                        href={"/activities/" + a.slug}
+                        className="text-link"
+                      >
+                        Details <Arrow size={14} />
+                      </Link>
+                      <button
+                        className={
+                          "button " + (picks[a.id] ? "outline" : "orange")
+                        }
+                        disabled={!picks[a.id] && (count >= 3 || !nextSession)}
+                        onClick={() => setChoosing(a)}
+                      >
+                        {picks[a.id]
+                          ? "Change dates"
+                          : !nextSession
+                            ? "No dates"
+                            : count >= 3
+                              ? "Bundle full"
+                              : "Add to bundle"}
+                        {picks[a.id] ? (
+                          <CalendarDays size={16} />
+                        ) : (
+                          <Plus size={16} />
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </article>
-              ))}
+              );
+            })}
           </div>
+          {!filteredActivities.length && (
+            <div className="builder-no-results">
+              <h3>No matching activities</h3>
+              <p>Try another search or category.</p>
+              <button
+                className="text-link"
+                onClick={() => {
+                  setQuery("");
+                  setFilter("");
+                }}
+              >
+                Show all activities <Arrow size={16} />
+              </button>
+            </div>
+          )}
         </div>
         <aside className="bundle-progress" aria-label="Your bundle">
           <span className="eyebrow">YOUR BUNDLE</span>
           <h2>
-            {count} / 3 selected
+            <span className="bundle-progress-number" aria-live="polite">
+              {count} / 3
+            </span>{" "}
+            activities
             <span>
-              {3 - count} {count === 2 ? "hobby" : "hobbies"} to choose
+              {count === 3
+                ? "Ready for checkout"
+                : `${3 - count} ${count === 2 ? "activity" : "activities"} to add`}
             </span>
           </h2>
           <div className="progress-track">
@@ -1673,26 +1820,14 @@ function BundleBuilder() {
                 <button
                   className="icon-button"
                   aria-label={"Remove " + a.hobby}
-                  onClick={() => {
-                    const next = { ...picks };
-                    delete next[id];
-                    setPicks(next);
-                  }}
+                  onClick={() => removePick(id)}
                 >
                   <X size={15} />
                 </button>
               </div>
             ) : (
-              <button
-                className="bundle-slot"
-                key={n}
-                onClick={() =>
-                  document
-                    .getElementById("builder-choices")
-                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
-                }
-              >
-                <span>{n + 1}</span>Choose a hobby
+              <button className="bundle-slot" key={n} onClick={scrollToCatalog}>
+                <span>{n + 1}</span>Add an activity
                 <Plus size={17} />
               </button>
             );
@@ -1711,22 +1846,83 @@ function BundleBuilder() {
           >
             Continue to checkout <Arrow />
           </button>
-          <p className="subtle-note">Demo checkout · No card needed</p>
+          <p className="subtle-note">Demo booking. No payment will be taken.</p>
         </aside>
       </div>
-      <div className="builder-mobile-progress" aria-label="Bundle progress">
-        <div>
-          <strong>{count} / 3 selected</strong>
-          <span>
-            {money(pricing[kind])} · {3 - count} to choose
-          </span>
+      <div
+        className="builder-mobile-tray"
+        id="mobile-bundle-summary"
+        hidden={!summaryOpen}
+      >
+        <div className="builder-mobile-tray-head">
+          <strong>Your bundle</strong>
+          <button
+            aria-label="Close bundle summary"
+            onClick={() => setSummaryOpen(false)}
+          >
+            <X size={18} />
+          </button>
         </div>
+        {[0, 1, 2].map((index) => {
+          const id = Object.keys(picks)[index];
+          const activity = state.activities.find((item) => item.id === id);
+          return activity ? (
+            <div className="builder-mobile-pick" key={index}>
+              <img src={asset(activity.image)} alt="" width={42} height={42} />
+              <span>
+                <strong>{activity.hobby}</strong>
+                <small>
+                  {picks[id]
+                    .map((sid) => {
+                      const session = activity.sessions.find(
+                        (item) => item.id === sid,
+                      );
+                      return session ? dateLabel(session.start, true) : "";
+                    })
+                    .join(" · ")}
+                </small>
+              </span>
+              <button
+                aria-label={"Remove " + activity.hobby}
+                onClick={() => removePick(id)}
+              >
+                <X size={17} />
+              </button>
+            </div>
+          ) : (
+            <button
+              className="builder-mobile-empty"
+              key={index}
+              onClick={() => {
+                setSummaryOpen(false);
+                scrollToCatalog();
+              }}
+            >
+              {index + 1}. Add an activity <Plus size={15} />
+            </button>
+          );
+        })}
+      </div>
+      <div className="builder-mobile-progress" aria-label="Bundle progress">
+        <button
+          className="builder-mobile-summary-toggle"
+          aria-expanded={summaryOpen}
+          aria-controls="mobile-bundle-summary"
+          onClick={() => setSummaryOpen(!summaryOpen)}
+        >
+          <strong>{count} / 3 activities</strong>
+          <span>
+            {money(pricing[kind])} ·{" "}
+            {count === 3 ? "Ready" : `${3 - count} to add`}
+          </span>
+          <ChevronDown size={16} />
+        </button>
         <button
           className="button orange"
           disabled={count !== 3}
           onClick={continueToCheckout}
         >
-          Continue <Arrow size={16} />
+          Checkout <Arrow size={16} />
         </button>
       </div>
       {choosing && (
@@ -2620,7 +2816,7 @@ function Auth({ register = false }: { register?: boolean }) {
           </button>
         </form>
         <p className="auth-toggle">
-          {register ? "Already one of the curious?" : "New around here?"}{" "}
+          {register ? "Already have an account?" : "New to Hobly?"}{" "}
           <Link
             className="text-link"
             href={
@@ -2632,10 +2828,10 @@ function Auth({ register = false }: { register?: boolean }) {
             {register ? "Sign in" : "Create an account"}
           </Link>
         </p>
-        <div className="demo-profiles">
-          <span className="eyebrow">
-            JUST HAVING A LOOK? TRY A DEMO PROFILE.
-          </span>
+        <details className="demo-profiles">
+          <summary>
+            Explore with a demo account <ChevronDown size={16} />
+          </summary>
           <div className="demo-profile-grid">
             {[
               ["customer", "Alex", "Customer · 18+"],
@@ -2660,16 +2856,33 @@ function Auth({ register = false }: { register?: boolean }) {
           <p className="subtle-note">
             Local demo accounts only. No real personal information needed.
           </p>
-        </div>
+        </details>
       </div>
       <div className="auth-art" aria-hidden="true">
-        <span className="eyebrow">MAKE SOMETHING YOURS</span>
-        <h2>
-          Find time for
-          <br />
-          what you love<span>.</span>
-        </h2>
-        <img src={asset("nature")} alt="" width={500} height={500} />
+        <img
+          className="auth-pottery-photo"
+          src={asset("auth-pottery")}
+          alt=""
+          width={1000}
+          height={1500}
+        />
+        <div className="auth-photo-tint" />
+        <div className="auth-art-caption">
+          <span>AT THE WHEEL</span>
+          <strong>
+            Make time
+            <br />
+            to make.
+          </strong>
+          <small>Illustrative photo · demo activities</small>
+        </div>
+        <img
+          className="auth-art-flower"
+          src={asset("nature")}
+          alt=""
+          width={250}
+          height={250}
+        />
       </div>
     </div>
   );

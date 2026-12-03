@@ -65,7 +65,7 @@ try {
       const card = page
         .locator(".builder-card")
         .filter({ has: page.getByRole("heading", { name, exact: true }) });
-      await card.getByRole("button", { name: "Choose hobby" }).click();
+      await card.getByRole("button", { name: "Add to bundle" }).click();
       const dialog = page.getByRole("dialog");
       await dialog
         .locator('input[type="radio"]:not(:disabled)')
@@ -78,7 +78,7 @@ try {
     await page
       .locator(width < 700 ? ".builder-mobile-progress" : ".bundle-progress")
       .getByRole("button", {
-        name: width < 700 ? "Continue" : "Continue to checkout",
+        name: width < 700 ? "Checkout" : "Continue to checkout",
       })
       .click();
     await page.waitForURL(/\/checkout$/);
@@ -86,6 +86,7 @@ try {
     await check("checkout-guest");
     await page.goto(base + "/login?next=/checkout", { waitUntil: "load" });
     await check("login");
+    await page.locator(".demo-profiles summary").click();
     await page.getByRole("button", { name: "Alex Customer · 18+" }).click();
     await page.getByRole("heading", { name: "Checkout" }).waitFor();
     await check("checkout-signed-in");

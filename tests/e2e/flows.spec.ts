@@ -65,7 +65,7 @@ test("Discovery and Extended bundles keep the correct visit counts", async ({
       const card = page.locator(".builder-card").filter({
         has: page.getByRole("heading", { name: title, exact: true }),
       });
-      await card.getByRole("button", { name: "Choose hobby" }).click();
+      await card.getByRole("button", { name: "Add to bundle" }).click();
       const dialog = page.getByRole("dialog");
       if (kind === "discovery") await dialog.getByRole("radio").first().check();
       else {
@@ -75,11 +75,23 @@ test("Discovery and Extended bundles keep the correct visit counts", async ({
       await dialog.getByRole("button", { name: "Save dates" }).click();
     }
     await expect(
-      page.getByRole("heading", { name: /3 \/ 3 selected/ }),
-    ).toBeVisible();
+      page
+        .locator(".builder-mobile-progress strong, .bundle-progress h2")
+        .filter({ visible: true })
+        .first(),
+    ).toContainText("3 / 3");
     await page
-      .locator(".bundle-progress")
-      .getByRole("button", { name: "Continue to checkout" })
+      .locator(
+        (page.viewportSize()?.width || 0) < 700
+          ? ".builder-mobile-progress"
+          : ".bundle-progress",
+      )
+      .getByRole("button", {
+        name:
+          (page.viewportSize()?.width || 0) < 700
+            ? "Checkout"
+            : "Continue to checkout",
+      })
       .click();
     await expect(page.locator(".cart-item")).toHaveCount(
       kind === "discovery" ? 3 : 6,
@@ -106,7 +118,7 @@ test("bundle draft survives reload and tariff changes, and caps selection at thr
       has: page.getByRole("heading", { name, exact: true }),
     });
   for (const name of ["Pottery", "Pasta making", "Guitar"]) {
-    await card(name).getByRole("button", { name: "Choose hobby" }).click();
+    await card(name).getByRole("button", { name: "Add to bundle" }).click();
     await page.getByRole("dialog").getByRole("radio").first().check();
     await page
       .getByRole("dialog")
@@ -114,7 +126,7 @@ test("bundle draft survives reload and tariff changes, and caps selection at thr
       .click();
   }
   await expect(page.locator(".bundle-progress h2")).toContainText(
-    "3 / 3 selected",
+    "3 / 3 activities",
   );
   await expect(
     card("Dance").getByRole("button", { name: "Bundle full" }),
@@ -127,28 +139,63 @@ test("bundle draft survives reload and tariff changes, and caps selection at thr
     .click();
   await page.reload();
   await expect(page.locator(".bundle-progress h2")).toContainText(
-    "3 / 3 selected",
-  );
-  await page.getByRole("button", { name: /Extended 6 visits/ }).click();
-  await expect(page.locator(".bundle-progress h2")).toContainText(
-    "0 / 3 selected",
-  );
-  await page.getByRole("button", { name: /Discovery 3 visits/ }).click();
-  await expect(page.locator(".bundle-progress h2")).toContainText(
-    "3 / 3 selected",
+    "3 / 3 activities",
   );
   await page
-    .locator(".bundle-progress")
+    .getByRole("button", { name: /Extended Two sessions per activity/ })
+    .click();
+  await expect(page.locator(".bundle-progress h2")).toContainText(
+    "0 / 3 activities",
+  );
+  await page
+    .getByRole("button", { name: /Discovery One session per activity/ })
+    .click();
+  await expect(page.locator(".bundle-progress h2")).toContainText(
+    "3 / 3 activities",
+  );
+  if ((page.viewportSize()?.width || 0) < 700)
+    await page.locator(".builder-mobile-summary-toggle").click();
+  await page
+    .locator(
+      (page.viewportSize()?.width || 0) < 700
+        ? ".builder-mobile-tray"
+        : ".bundle-progress",
+    )
     .getByRole("button", { name: "Remove Pottery" })
     .click();
   await expect(page.locator(".bundle-progress h2")).toContainText(
-    "2 / 3 selected",
+    "2 / 3 activities",
   );
   await expect(
-    card("Dance").getByRole("button", { name: "Choose hobby" }),
+    card("Dance").getByRole("button", { name: "Add to bundle" }),
   ).toBeEnabled();
   if ((page.viewportSize()?.width || 0) < 700)
     await expect(page.locator(".builder-mobile-progress")).toBeVisible();
+});
+test("builder search and category browsing keep the catalog understandable", async ({
+  page,
+}) => {
+  await page.goto("/bundles/build");
+  await page
+    .getByRole("searchbox", { name: "Search bundle activities" })
+    .fill("pasta");
+  await expect(page.locator(".builder-card")).toHaveCount(1);
+  await expect(page.locator(".builder-card h3")).toHaveText("Pasta making");
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await page
+    .locator(".builder-categories")
+    .getByRole("button", { name: "Crafts & DIY" })
+    .click();
+  await expect(page.locator(".builder-card")).toHaveCount(1);
+  await expect(page.locator(".builder-card h3")).toHaveText("Crochet");
+  await page
+    .getByRole("searchbox", { name: "Search bundle activities" })
+    .fill("pasta");
+  await expect(
+    page.getByRole("heading", { name: "No matching activities" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Show all activities" }).click();
+  await expect(page.locator(".builder-card")).toHaveCount(12);
 });
 test("builder discards stale activity and session drafts", async ({ page }) => {
   await page.addInitScript(() => {
@@ -162,12 +209,21 @@ test("builder discards stale activity and session drafts", async ({ page }) => {
   });
   await page.goto("/bundles/build");
   await expect(page.locator(".bundle-progress h2")).toContainText(
-    "0 / 3 selected",
+    "0 / 3 activities",
   );
   await expect(
     page
-      .locator(".bundle-progress")
-      .getByRole("button", { name: "Continue to checkout" }),
+      .locator(
+        (page.viewportSize()?.width || 0) < 700
+          ? ".builder-mobile-progress"
+          : ".bundle-progress",
+      )
+      .getByRole("button", {
+        name:
+          (page.viewportSize()?.width || 0) < 700
+            ? "Checkout"
+            : "Continue to checkout",
+      }),
   ).toBeDisabled();
 });
 test("underage direct requests fail, adult membership persists and reports reach moderation", async ({
@@ -207,6 +263,7 @@ test("favourites, profile login and logout persist correctly", async ({
   page,
 }) => {
   await page.goto("/login");
+  await page.locator(".demo-profiles summary").click();
   await page.getByRole("button", { name: "Alex Customer · 18+" }).click();
   await expect(
     page.getByRole("heading", { name: "Hello, Alex." }),

@@ -50,6 +50,7 @@ The four files below replace imagery that did not show the advertised activity. 
 | `cooking-photo.webp` | [Woman Rolling Dough With Rolling Pin](https://www.pexels.com/photo/woman-rolling-dough-with-rolling-pin-10048680/) by Ron Lach | Hands rolling fresh pasta dough beside a pasta machine. |
 | `crafts-photo.webp` | [A Person Crocheting](https://www.pexels.com/photo/a-person-crocheting-7585547/) by Miriam Alonso | Hands using a crochet hook and yarn in process. |
 | `climbing.webp` | [Indoor Bouldering Climbing Gym Adventure](https://www.pexels.com/photo/indoor-bouldering-climbing-gym-adventure-40895422/) by Vitaly Gariev | People bouldering without ropes on low indoor walls. |
+| `auth-pottery.webp` | [Artisan Woman Crafting Ceramic Pot on Pottery Wheel](https://www.pexels.com/photo/artisan-woman-crafting-ceramic-pot-on-pottery-wheel-36012483/) by Sergio Arreola | Editorial craft scene beside the login and registration forms. Decorative and marked `aria-hidden`; warm brown fallback. |
 
 ## Code-native brand assets
 
