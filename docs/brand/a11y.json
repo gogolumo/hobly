@@ -1,0 +1,102 @@
+[
+  {
+    "screen": "desktop",
+    "path": "/",
+    "violations": []
+  },
+  {
+    "screen": "desktop",
+    "path": "/discover",
+    "violations": []
+  },
+  {
+    "screen": "desktop",
+    "path": "/activities/pottery",
+    "violations": []
+  },
+  {
+    "screen": "desktop",
+    "path": "/bundles",
+    "violations": []
+  },
+  {
+    "screen": "desktop",
+    "path": "/crews",
+    "violations": []
+  },
+  {
+    "screen": "desktop",
+    "path": "/login",
+    "violations": []
+  },
+  {
+    "screen": "desktop",
+    "path": "/register",
+    "violations": []
+  },
+  {
+    "screen": "desktop",
+    "path": "/checkout",
+    "violations": []
+  },
+  {
+    "screen": "desktop",
+    "path": "/profile",
+    "violations": []
+  },
+  {
+    "screen": "desktop",
+    "path": "/about",
+    "violations": []
+  },
+  {
+    "screen": "mobile",
+    "path": "/",
+    "violations": []
+  },
+  {
+    "screen": "mobile",
+    "path": "/discover",
+    "violations": []
+  },
+  {
+    "screen": "mobile",
+    "path": "/activities/pottery",
+    "violations": []
+  },
+  {
+    "screen": "mobile",
+    "path": "/bundles",
+    "violations": []
+  },
+  {
+    "screen": "mobile",
+    "path": "/crews",
+    "violations": []
+  },
+  {
+    "screen": "mobile",
+    "path": "/login",
+    "violations": []
+  },
+  {
+    "screen": "mobile",
+    "path": "/register",
+    "violations": []
+  },
+  {
+    "screen": "mobile",
+    "path": "/checkout",
+    "violations": []
+  },
+  {
+    "screen": "mobile",
+    "path": "/profile",
+    "violations": []
+  },
+  {
+    "screen": "mobile",
+    "path": "/about",
+    "violations": []
+  }
+]

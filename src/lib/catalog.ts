@@ -88,10 +88,13 @@ export const pricing = {
   introductory: 1499,
   standard: 3999,
 };
-export const money = (cents: number) =>
-  new Intl.NumberFormat("en-BE", { style: "currency", currency: "EUR" }).format(
-    cents / 100,
-  );
+export const money = (cents: number) => {
+  const amount = Math.abs(Math.round(cents));
+  const euros = Math.floor(amount / 100)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return `${cents < 0 ? "-" : ""}€${euros}.${String(amount % 100).padStart(2, "0")}`;
+};
 export const dateLabel = (iso: string, short = false) =>
   new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Brussels",

@@ -1,0 +1,10 @@
+/* Hobly Variant 1 — palette sampled/normalized from approved board */
+:root {
+  --hobly-orange: #FF5A00;
+  --hobly-cream: #FFF7E9;
+  --hobly-lime: #C6FF00;
+  --hobly-purple: #9B6BFF;
+  --hobly-ink: #141414;
+  --hobly-night: #000000;
+  --hobly-font: "Plus Jakarta Sans", system-ui, sans-serif;
+}

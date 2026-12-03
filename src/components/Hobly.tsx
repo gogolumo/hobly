@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Brand from "./Brand";
 import Torus from "./torus/Torus";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -73,13 +74,6 @@ function Arrow({
   size?: number;
 }) {
   return diagonal ? <ArrowUpRight size={size} /> : <ArrowRight size={size} />;
-}
-function Brand({ big = false }: { big?: boolean }) {
-  return (
-    <span className={big ? "hero-wordmark" : "wordmark"}>
-      Hobly<sup>™</sup>
-    </span>
-  );
 }
 function ButtonLink({
   href,
@@ -339,7 +333,7 @@ function Header({ hero = false }: { hero?: boolean }) {
     <>
       <header className={`header ${hero ? "hero-header" : ""}`}>
         <Link href="/" aria-label="Hobly home">
-          <Brand />
+          <Brand variant={hero ? "cream" : "primary"} />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([label, href], i) => (
@@ -469,7 +463,7 @@ function Home() {
           <div className="hero-cloud" />
         </div>
         <div className="hero-brand" aria-hidden="true">
-          <Brand big />
+          <Brand big variant="cream" decorative />
         </div>
         <img
           className="hero-person"

@@ -1,0 +1,70 @@
+{
+  "manifest": {
+    "id": "/",
+    "name": "Hobly — Stay curious",
+    "short_name": "Hobly",
+    "description": "Your next little adventure in Antwerp.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#FFF7E9",
+    "theme_color": "#FF5A00",
+    "lang": "en",
+    "icons": [
+      {
+        "src": "/icons/icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/icons/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/icons/maskable-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "maskable"
+      },
+      {
+        "src": "/icons/maskable-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable"
+      }
+    ]
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "screen": "desktop",
+      "routes": 7,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "engine": "chromium",
+      "screen": "mobile",
+      "routes": 7,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "screen": "desktop",
+      "routes": 7,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "screen": "mobile",
+      "routes": 7,
+      "errors": [],
+      "overflow": false
+    }
+  ]
+}

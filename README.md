@@ -68,6 +68,8 @@ npx playwright install chromium webkit
 # Start the local server in a separate terminal first.
 npm run test:e2e
 npm run capture
+npm run check:brand
+npm run check:brand:a11y
 npm run audit:a11y
 # Requires a local Chrome/Chromium installation; run without competing browser jobs.
 npm run audit:lighthouse
@@ -79,6 +81,8 @@ PostgreSQL checks create a disposable cluster, apply the migration with minimal 
 
 See [the validation report](docs/business-plan/VALIDATION.md), [browser checks](docs/business-plan/browser-checks.json), screenshots in `docs/business-plan/`, and six document-ready images in `docs/business-plan/figures/`. Mobile Safari coverage means **Playwright WebKit emulation**, rather than a physical iPhone test. Automated accessibility findings complement, and do not replace, manual assistive-technology testing.
 
+The official Hobly Variant 01 identity uses the supplied outlined SVG wordmarks, H-based favicon and PWA icons, and the guide's orange/cream/lime/purple/ink tokens. The 3D torus remains separate from the wordmark. See [brand assets and before/after screenshots](docs/brand/README.md). Set `NEXT_PUBLIC_SITE_URL` to the final public origin when publishing so social previews resolve correctly.
+
 The app includes keyboard-operable controls, native modal dialogs with focus restoration, reduced-motion handling, mobile navigation with safe-area spacing, a PWA manifest and app icons. The service worker caches static media/fonts and a dedicated offline page. Navigation requests use the network; failed navigation shows the offline page. Personal pages, authenticated responses and booking mutations are not put in a shared cache. Saving changes requires connectivity.
 
 ## Implementation
@@ -88,7 +92,9 @@ Next.js App Router, React, strict TypeScript, Tailwind 4 plus custom CSS, Zod, L
 | Location | Responsibility |
 | --- | --- |
 | `src/components/Hobly.tsx` | Responsive views and interactions |
-| `src/app/globals.css` | Brand tokens, layouts and motion |
+| `src/app/brand-tokens.css` | Supplied Variant 01 palette and proposed UI type token |
+| `src/app/globals.css` | Layouts, accessible color shades and motion |
+| `src/components/Brand.tsx` | Supplied SVG wordmarks in the hero, header, footer and loading states |
 | `src/lib/seed.ts` | Fictional Antwerp catalogue and relative session dates |
 | `src/lib/rules.ts` | Shared pricing, eligibility and booking validation |
 | `src/lib/service.ts` | Server operations, ownership, authentication and role checks |

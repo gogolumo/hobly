@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./brand-tokens.css";
 @font-face {
   font-family: Outfit;
   src: url("/fonts/outfit-400.ttf") format("truetype");
@@ -60,16 +61,16 @@
   font-display: swap;
 }
 :root {
-  --orange: #ff5500;
+  --orange: var(--hobly-orange);
   --orange-dark: #c74000;
-  --cream: #fff1d6;
-  --paper: #fff8ee;
-  --ink: #25251e;
+  --cream: var(--hobly-cream);
+  --paper: var(--hobly-cream);
+  --ink: var(--hobly-ink);
   --muted: #77746a;
   --line: #e6ded2;
   --pink: #f7c5d5;
-  --lime: #bef500;
-  --purple: #a78bfa;
+  --lime: var(--hobly-lime);
+  --purple: var(--hobly-purple);
   --font-body: "DM Sans", sans-serif;
   --font-display: Outfit, sans-serif;
 }
@@ -170,7 +171,7 @@ input:focus,
 textarea:focus,
 select:focus {
   border-color: var(--orange);
-  box-shadow: 0 0 0 3px #ff55001a;
+  box-shadow: 0 0 0 3px #ff5a001a;
 }
 textarea {
   resize: vertical;
@@ -232,21 +233,15 @@ a:focus-visible,
   height: 78px;
 }
 .wordmark {
-  font-family: Outfit, sans-serif;
-  font-size: 39px;
-  font-weight: 900;
-  letter-spacing: -2px;
-  line-height: 1;
-  display: inline-block;
-  white-space: nowrap;
+  display: block;
+  width: 116px;
+  line-height: 0;
 }
-.wordmark sup {
-  font-family: var(--font-body);
-  font-size: 8px;
-  top: -2.2em;
-  position: relative;
-  letter-spacing: 0;
-  margin-left: 2px;
+.wordmark img,
+.hero-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .desktop-nav {
   display: flex;
@@ -292,7 +287,7 @@ a:focus-visible,
   transition: background 0.2s;
 }
 .icon-button:hover {
-  background: #ff550013;
+  background: #ff5a0013;
 }
 .icon-button svg {
   width: 23px;
@@ -363,14 +358,14 @@ a:focus-visible,
   color: var(--orange-dark);
 }
 .button.outline:hover {
-  background: #ff550009;
+  background: #ff5a0009;
 }
 .button.outline-light {
-  border-color: #fff1d6c9;
+  border-color: #fff7e9c9;
   color: var(--cream);
 }
 .button.outline-light:hover {
-  background: #fff1d61a;
+  background: #fff7e91a;
 }
 .button.full,
 .full {
@@ -455,7 +450,7 @@ a:focus-visible,
   position: relative;
   background:
     radial-gradient(ellipse at 42% 100%, #ff8b0a 0, transparent 58%),
-    radial-gradient(ellipse at 83% 30%, #ff7b08 0, transparent 50%), #ff5100;
+    radial-gradient(ellipse at 83% 30%, #ff7b08 0, transparent 50%), var(--hobly-orange);
   border-radius: 22px;
   color: var(--cream);
   isolation: isolate;
@@ -475,7 +470,7 @@ a:focus-visible,
   height: 85px;
 }
 .hero-header .icon-button:hover {
-  background: #fff1d61c;
+  background: #fff7e91c;
 }
 .hero-scene {
   position: absolute;
@@ -495,20 +490,8 @@ a:focus-visible,
 }
 .hero-wordmark {
   display: block;
-  font: italic 900 clamp(180px, 23.2vw, 350px)/0.95 var(--font-display);
-  letter-spacing: -0.075em;
-  transform: skew(-6deg);
-  color: var(--cream);
-  white-space: nowrap;
-}
-.hero-wordmark sup {
-  font-size: 13px;
-  vertical-align: top;
-  display: inline-block;
-  margin-top: 24px;
-  margin-left: 10px;
-  letter-spacing: 0;
-  font-style: normal;
+  width: min(57vw, 790px);
+  line-height: 0;
 }
 .hero-person {
   height: 575px;
@@ -6137,7 +6120,22 @@ footer {
 }
 /* Contrast tokens retain the brand orange for large display type. */
 :root {
+  --orange-heading: #e64c00;
   --muted: #6d665c;
+}
+.section-heading h2,
+.mobile-section-heading h2,
+.crew-intro h2,
+.page-intro h1,
+.auth-content h1,
+.step-top span {
+  color: var(--orange-heading);
+}
+.page-wrap .auth-art > .eyebrow {
+  color: #654084;
+}
+.auth-content .auth-toggle {
+  color: #77654d;
 }
 .button.orange,
 .round-button.orange {
@@ -6419,6 +6417,74 @@ footer {
 @media(max-width:390px){.hero{min-height:627px}.hero-copy{margin:300px 20px 24px}.hero-person{top:77px}.glass-one{top:257px}.glass-two{top:273px}}
 @media(min-width:901px){.hero{height:540px}.hero-person{height:540px}.hero-copy{bottom:38px}}
 @media(min-width:901px) and (max-width:1320px){.hero{height:490px}.hero-person{height:490px}.hero-brand{top:40px}.hero-copy h1{font-size:53px}.category-poster{height:170px}.explore-section{padding-top:26px;padding-bottom:24px}.explore-section .section-heading{margin-bottom:18px}}
+/* Official outlined wordmarks keep their supplied geometry at every size. */
+.wordmark {
+  width: 116px;
+}
+.footer-top .wordmark {
+  width: 124px;
+}
+.not-found .wordmark {
+  width: 130px;
+}
+.brand-loading {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+  padding: 32px;
+  background: var(--hobly-cream);
+  color: var(--hobly-ink);
+  text-align: center;
+  font-weight: 600;
+}
+.brand-loading .wordmark {
+  width: 150px;
+}
+.hero-wordmark {
+  width: min(48vw, 650px);
+  transform: none;
+  line-height: 0;
+}
+@media (min-width: 901px) {
+  .hero-brand {
+    top: 78px;
+  }
+}
+@media (max-width: 900px) {
+  .header .wordmark {
+    width: 106px;
+  }
+  .hero-wordmark {
+    width: min(70vw, 600px);
+  }
+}
+@media (max-width: 700px) {
+  .header .wordmark {
+    width: 101px;
+  }
+  .hero-wordmark {
+    width: 100%;
+  }
+}
+/* Readable brand shades on the pastel activity, bundle and Crew surfaces. */
+.page-wrap .activity-title h1 {
+  color: var(--orange-heading);
+}
+.page-wrap .bundle-offer .offer-price span,
+.page-wrap .bundle-offer .offer-includes {
+  color: #5c4a3b;
+}
+.page-wrap .bundle-offer .button.outline {
+  color: #a92f00;
+}
+.page-wrap .crew-banner > div > p {
+  color: #665540;
+}
+.page-wrap .crew-banner .pill {
+  color: #654084;
+}
 @media print {
   .header,
   .booking-panel,

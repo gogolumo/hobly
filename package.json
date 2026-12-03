@@ -13,6 +13,9 @@
     "demo:reset": "tsx scripts/reset.ts",
     "test:postgres": "bash scripts/check-postgres.sh",
     "capture": "node scripts/capture.mjs",
+    "check:brand": "node scripts/check-brand.mjs",
+    "check:brand:a11y": "node scripts/check-brand-a11y.mjs",
+    "brand:preview": "node scripts/build-brand-preview.mjs",
     "format": "prettier --write src tests scripts *.ts *.mjs *.json",
     "audit:lighthouse": "node scripts/lighthouse.mjs",
     "audit:a11y": "node scripts/accessibility.mjs"

@@ -1,9 +1,10 @@
 import Link from "next/link";
+import Brand from "@/components/Brand";
 export default function NotFound() {
   return (
     <main className="not-found">
-      <Link className="wordmark" href="/">
-        Hobly<sup>™</sup>
+      <Link href="/" aria-label="Hobly home">
+        <Brand />
       </Link>
       <p className="eyebrow">A LITTLE WRONG TURN</p>
       <h1>

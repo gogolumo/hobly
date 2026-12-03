@@ -2,11 +2,12 @@ import { test, expect } from "@playwright/test";
 test("real HTTP competition for the last seat, idempotency, privacy and cancellation", async ({
   playwright,
 }) => {
+  const baseURL = process.env.HOBLY_BASE_URL || "http://localhost:3000";
   const a = await playwright.request.newContext({
-      baseURL: "http://localhost:3000",
+      baseURL,
     }),
     b = await playwright.request.newContext({
-      baseURL: "http://localhost:3000",
+      baseURL,
     });
   await a.post("/api/action", {
     data: { action: "demoLogin", input: { id: "customer" } },
