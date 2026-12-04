@@ -1,6 +1,6 @@
 # Hobly torus revision
 
-The original element was a flat SVG ellipse with two text paths. It has been replaced with a real Three.js torus, a perspective camera, physical studio lighting and a generated seamless UV texture. The word `hobly` covers the entire surface, including the inner wall. The rendering uses the existing local Outfit 900 font.
+The original element was a flat SVG ellipse with two text paths. It has been replaced with a real Three.js torus, a perspective camera, physical studio lighting and a generated seamless UV texture. The word `hobly` covers the entire surface, including the inner wall. The rendering uses the original local Outfit 900 font, isolated as `Hobly Torus Texture` so the approved interface typography update does not alter this branded graphic.
 
 The geometry has a broad inflated body, an elliptical tube cross-section and a compound spatial tilt. A separate roll in camera space produces the diagonal silhouette. The opening was widened following the user's additional feedback. At the same 350-pixel render size, the transparent opening grew from 329 pixels in the first 3D iteration to 1,395 pixels in the final pose.
 

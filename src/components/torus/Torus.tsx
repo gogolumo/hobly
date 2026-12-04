@@ -12,7 +12,7 @@ export default function Torus() {
     const host = ref.current!;
     void Promise.all([
       import("./scene"),
-      document.fonts.load('900 128px "Outfit"'),
+      document.fonts.load('900 128px "Hobly Torus Texture"'),
     ])
       .then(([{ mountTorus }]) => {
         if (cancelled) return;

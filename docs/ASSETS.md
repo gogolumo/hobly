@@ -1,6 +1,6 @@
 # Asset sources and prompts
 
-All production media are local in `public/assets/`. The chat reference supplied the visual direction. Its device frames and screenshot were not embedded in the site. Brand display type uses Outfit; body type uses DM Sans. Both were downloaded through Google Fonts and are licensed under the SIL Open Font License. Complete font licences are in `public/fonts/outfit-LICENSE.txt` and `public/fonts/dmsans-LICENSE.txt`.
+All production media are local in `public/assets/`. The chat reference supplied the visual direction. Its device frames and screenshot were not embedded in the site. Display type uses Bricolage Grotesque; body and interface type use DM Sans. Both are self-hosted as Latin-subset variable WOFF2 fonts from the official Google Fonts repository, licensed under the SIL Open Font License. Their original licenses are in `public/fonts/bricolage-grotesque-OFL.txt` and `public/fonts/dm-sans-OFL.txt`. The isolated torus texture continues to use its original Outfit 900 font and license.
 
 ## Original generated images
 
