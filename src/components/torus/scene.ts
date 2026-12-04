@@ -10,7 +10,7 @@ function makeTypography(renderer: THREE.WebGLRenderer) {
   ctx.fillStyle = "#bff400";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "#101008";
-  ctx.font = '900 340px "Outfit"';
+  ctx.font = '900 340px "Hobly Torus Texture"';
   ctx.textBaseline = "alphabetic";
   const text = "hobly";
   const metrics = ctx.measureText(text);

@@ -8,7 +8,7 @@ Source: `Hobly_Brand_Kit.zip` and `Hobly_Brand_Guide.pdf` supplied by the projec
 - App identity: supplied orange H icon at 16, 32, 180, 192, and 512 px, plus separate maskable exports. The optional O mark is not used as the app identity.
 - Social preview: `public/brand/preview.png`, composed from the supplied primary SVG and the existing 3D torus render. Regenerate with `node scripts/build-brand-preview.mjs`.
 - The torus remains a separate Three.js hero object. Its geometry, texture, animation, and position were not changed.
-- Supplied `web/brand-tokens.css` is imported from `src/app/brand-tokens.css`. Existing licensed Outfit/DM Sans files remain the site fonts to preserve the approved page layout; Plus Jakarta Sans is described as proposed in the guide, and no font files were supplied.
+- Supplied `web/brand-tokens.css` is imported from `src/app/brand-tokens.css`. The later approved typography update uses Bricolage Grotesque for headings and DM Sans for body and interface text. The original Outfit face remains only in the torus texture.
 
 `scripts/check-brand.mjs` checks the manifest, static paths, icon dimensions, visible wordmarks, width at 100 CSS px, and horizontal overflow in Chromium and WebKit across desktop/mobile. Screenshots and `checks.json` are in this directory. The baseline screenshots are copied from the pre-integration visual QA.
 

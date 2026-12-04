@@ -17,9 +17,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.1</string>
+	<string>1.2</string>
 	<key>CFBundleVersion</key>
-	<string>2</string>
+	<string>3</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -31,11 +31,8 @@
 	<string>Hobly connects to the local activity service running on your Mac.</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>outfit-400.ttf</string>
-		<string>outfit-600.ttf</string>
-		<string>outfit-700.ttf</string>
-		<string>outfit-800.ttf</string>
-		<string>outfit-900.ttf</string>
+		<string>bricolage-grotesque-600.ttf</string>
+		<string>bricolage-grotesque-700.ttf</string>
 		<string>dm-sans-400.ttf</string>
 		<string>dm-sans-500.ttf</string>
 		<string>dm-sans-600.ttf</string>

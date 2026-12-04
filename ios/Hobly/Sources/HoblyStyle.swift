@@ -18,8 +18,8 @@ enum HoblyStyle {
     static let lime = Color(hex: 0xD5F608)
     static let purple = Color(hex: 0xB179E8)
 
-    static func title(_ size: CGFloat) -> Font { .custom("Outfit-ExtraBold", size: size) }
-    static func heading(_ size: CGFloat) -> Font { .custom("Outfit-Bold", size: size) }
+    static func title(_ size: CGFloat) -> Font { .custom("BricolageGrotesque-48ptBold", size: size) }
+    static func heading(_ size: CGFloat) -> Font { .custom("BricolageGrotesque-48ptSemiBold", size: size) }
     static func body(_ size: CGFloat = 16) -> Font { .custom("DMSans-Regular", size: size) }
     static func medium(_ size: CGFloat = 16) -> Font { .custom("DMSans-SemiBold", size: size) }
     static func bold(_ size: CGFloat = 16) -> Font { .custom("DMSans-Bold", size: size) }
@@ -71,7 +71,7 @@ struct HoblyPageTitle: View {
             HoblyEyebrow(text: eyebrow)
             Text(title)
                 .font(HoblyStyle.title(38))
-                .tracking(-1.5)
+                .tracking(-0.7)
                 .foregroundStyle(HoblyStyle.orange)
                 .fixedSize(horizontal: false, vertical: true)
             Text(subtitle)

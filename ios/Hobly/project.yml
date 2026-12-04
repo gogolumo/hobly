@@ -6,8 +6,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "1.2"
+    CURRENT_PROJECT_VERSION: "3"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: GB838HH34B
 targets:
@@ -23,19 +23,16 @@ targets:
       path: Resources/Info.plist
       properties:
         CFBundleDisplayName: Hobly
-        CFBundleShortVersionString: "1.1"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "1.2"
+        CFBundleVersion: "3"
         LSRequiresIPhoneOS: true
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         NSLocalNetworkUsageDescription: Hobly connects to the local activity service running on your Mac.
         UIUserInterfaceStyle: Light
         UIAppFonts:
-          - outfit-400.ttf
-          - outfit-600.ttf
-          - outfit-700.ttf
-          - outfit-800.ttf
-          - outfit-900.ttf
+          - bricolage-grotesque-600.ttf
+          - bricolage-grotesque-700.ttf
           - dm-sans-400.ttf
           - dm-sans-500.ttf
           - dm-sans-600.ttf

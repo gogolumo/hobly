@@ -153,7 +153,7 @@ struct HomeScreen: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Turn curiosity\ninto a hobby.")
                         .font(HoblyStyle.title(39))
-                        .tracking(-1.7)
+                        .tracking(-0.7)
                         .lineSpacing(-8)
                         .foregroundStyle(HoblyStyle.cream)
                     Text("Discover new hobbies, book your first experience and find people to share it with.")

@@ -35,9 +35,4 @@ await add("torus", path.join(root, "public/assets/hobly-torus-3d.webp"), "png", 
 await add("logo-cream", path.join(root, "public/brand/hobly-cream.svg"), "png", 900);
 await add("logo-primary", path.join(root, "public/brand/hobly-primary.svg"), "png", 900);
 
-for (const name of ["outfit-400", "outfit-600", "outfit-700", "outfit-800", "outfit-900", "dm-sans-400", "dm-sans-500", "dm-sans-600", "dm-sans-700"]) {
-  await fs.mkdir(path.join(root, "ios/Hobly/Resources/Fonts"), { recursive: true });
-  await fs.copyFile(path.join(root, `public/fonts/${name}.ttf`), path.join(root, `ios/Hobly/Resources/Fonts/${name}.ttf`));
-}
-
-console.log(`Prepared ${photos.length + 4} image sets and brand fonts.`);
+console.log(`Prepared ${photos.length + 4} image sets. Licensed app fonts remain bundled in Resources/Fonts.`);
