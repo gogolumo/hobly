@@ -7,15 +7,60 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		011832608F594593AD234739 /* HoblyData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8879C65326F0D94521BDF3E1 /* HoblyData.swift */; };
+		0F59AC18DB64C634BC2B73DC /* seed-state.json in Resources */ = {isa = PBXBuildFile; fileRef = ABC79A4DCA4C5F946AB2580C /* seed-state.json */; };
+		1323F46095C7A7E6C5A3E973 /* ExploreScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0806DCF4015F73AF4E752 /* ExploreScreens.swift */; };
+		2166E553945ABA60FC3A1D9E /* HoblyStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E780EDBE5EA3B8518FF3B69 /* HoblyStyle.swift */; };
+		279B469BEDB920FAB59FCC93 /* outfit-900.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 63AE78C2E145A7EADC93971A /* outfit-900.ttf */; };
+		2A5A54194E6DFD322DDEFDC7 /* dm-sans-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E89EA40147BB7FEAAB6BEFB5 /* dm-sans-400.ttf */; };
+		30B9392F564BBEC4F74FDF1C /* HoblyUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99B8247EC611218C4B809D6 /* HoblyUITests.swift */; };
+		3371891CF04EB8023FFD829A /* dm-sans-600.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6C29052B11025E5FD890B11A /* dm-sans-600.ttf */; };
 		4B7D4E497B03857A5537DD5B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8B86FF54127E0DB4B6E585F2 /* Assets.xcassets */; };
+		56C451C27F6BEDA3802D1C59 /* outfit-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DE7D490012D11EAC44EA0173 /* outfit-700.ttf */; };
 		AAC40F24EBF35ACC6E69CA48 /* HoblyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77B2B1C47880E317D2D89792 /* HoblyApp.swift */; };
+		B21DDF146285C8F718E340E1 /* AccountScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30F283ABE75FB2A4255FF2C0 /* AccountScreens.swift */; };
+		C327D86F9B91DE6C51E5F6DF /* outfit-600.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5DD87850BF15AD1B9A55B143 /* outfit-600.ttf */; };
 		CE97F80FF8F981C67ACA575A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 136F0E3FD77D0008AB3E62A9 /* ContentView.swift */; };
+		D50B154907D13C6170AE9112 /* dm-sans-500.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2CD8833042FE297852C0758 /* dm-sans-500.ttf */; };
+		D61B0693549E37D33068D99F /* dm-sans-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 404B56ADC58E9FE0A73AC132 /* dm-sans-700.ttf */; };
+		DEAC83A70C746487D790D3EC /* outfit-800.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F41BEBEF2CA96EE7B7F771A1 /* outfit-800.ttf */; };
+		E1C766B4687E2549290A40A0 /* DashboardScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F35E8C1D6040AAEFEAB3FB /* DashboardScreens.swift */; };
+		E1CFC2575A87C823913EB3BA /* outfit-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 315085E34C827E604D49AC52 /* outfit-400.ttf */; };
+		E9DDE96749E44512068B9F9B /* ActivityAndCrewScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2D7648D61D5F303EBF6ED6A /* ActivityAndCrewScreens.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		6FF0C0FD5AC61F56B94D5BBC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 90B4FF6B1B058ABE3E2A4AFE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D27C4691F4291AAF09C8DB57;
+			remoteInfo = Hobly;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		0946C6D18D8235918A1AA5CA /* HoblyUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = HoblyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		136F0E3FD77D0008AB3E62A9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		30F283ABE75FB2A4255FF2C0 /* AccountScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountScreens.swift; sourceTree = "<group>"; };
+		315085E34C827E604D49AC52 /* outfit-400.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "outfit-400.ttf"; sourceTree = "<group>"; };
+		404B56ADC58E9FE0A73AC132 /* dm-sans-700.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "dm-sans-700.ttf"; sourceTree = "<group>"; };
+		4E780EDBE5EA3B8518FF3B69 /* HoblyStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoblyStyle.swift; sourceTree = "<group>"; };
+		5DD87850BF15AD1B9A55B143 /* outfit-600.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "outfit-600.ttf"; sourceTree = "<group>"; };
+		63AE78C2E145A7EADC93971A /* outfit-900.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "outfit-900.ttf"; sourceTree = "<group>"; };
+		6C29052B11025E5FD890B11A /* dm-sans-600.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "dm-sans-600.ttf"; sourceTree = "<group>"; };
 		77B2B1C47880E317D2D89792 /* HoblyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoblyApp.swift; sourceTree = "<group>"; };
+		8879C65326F0D94521BDF3E1 /* HoblyData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoblyData.swift; sourceTree = "<group>"; };
 		8B86FF54127E0DB4B6E585F2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		97F35E8C1D6040AAEFEAB3FB /* DashboardScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardScreens.swift; sourceTree = "<group>"; };
+		A2CD8833042FE297852C0758 /* dm-sans-500.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "dm-sans-500.ttf"; sourceTree = "<group>"; };
+		A2D7648D61D5F303EBF6ED6A /* ActivityAndCrewScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityAndCrewScreens.swift; sourceTree = "<group>"; };
+		A99B8247EC611218C4B809D6 /* HoblyUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoblyUITests.swift; sourceTree = "<group>"; };
+		ABC79A4DCA4C5F946AB2580C /* seed-state.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "seed-state.json"; sourceTree = "<group>"; };
+		D0C0806DCF4015F73AF4E752 /* ExploreScreens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreScreens.swift; sourceTree = "<group>"; };
+		DE7D490012D11EAC44EA0173 /* outfit-700.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "outfit-700.ttf"; sourceTree = "<group>"; };
+		E89EA40147BB7FEAAB6BEFB5 /* dm-sans-400.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "dm-sans-400.ttf"; sourceTree = "<group>"; };
+		F41BEBEF2CA96EE7B7F771A1 /* outfit-800.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "outfit-800.ttf"; sourceTree = "<group>"; };
 		FE1FA0C3D0C3B513DD084F3E /* Hobly.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Hobly.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -24,6 +69,7 @@
 			isa = PBXGroup;
 			children = (
 				FE1FA0C3D0C3B513DD084F3E /* Hobly.app */,
+				0946C6D18D8235918A1AA5CA /* HoblyUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -32,6 +78,7 @@
 			isa = PBXGroup;
 			children = (
 				8B86FF54127E0DB4B6E585F2 /* Assets.xcassets */,
+				ABC79A4DCA4C5F946AB2580C /* seed-state.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -39,8 +86,14 @@
 		B8610154B08EBC0C89718B44 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				30F283ABE75FB2A4255FF2C0 /* AccountScreens.swift */,
+				A2D7648D61D5F303EBF6ED6A /* ActivityAndCrewScreens.swift */,
 				136F0E3FD77D0008AB3E62A9 /* ContentView.swift */,
+				97F35E8C1D6040AAEFEAB3FB /* DashboardScreens.swift */,
+				D0C0806DCF4015F73AF4E752 /* ExploreScreens.swift */,
 				77B2B1C47880E317D2D89792 /* HoblyApp.swift */,
+				8879C65326F0D94521BDF3E1 /* HoblyData.swift */,
+				4E780EDBE5EA3B8518FF3B69 /* HoblyStyle.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -48,15 +101,60 @@
 		DC5216122858DEB02654677C = {
 			isa = PBXGroup;
 			children = (
+				EA9B186F70950946B27E6FFE /* Fonts */,
 				886F2D67A653926FD2B61117 /* Resources */,
 				B8610154B08EBC0C89718B44 /* Sources */,
+				DDBD45D94F4B9040AF1D295C /* Tests */,
 				38884D1D901A2515BA5A9EB8 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		DDBD45D94F4B9040AF1D295C /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				A99B8247EC611218C4B809D6 /* HoblyUITests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		EA9B186F70950946B27E6FFE /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				E89EA40147BB7FEAAB6BEFB5 /* dm-sans-400.ttf */,
+				A2CD8833042FE297852C0758 /* dm-sans-500.ttf */,
+				6C29052B11025E5FD890B11A /* dm-sans-600.ttf */,
+				404B56ADC58E9FE0A73AC132 /* dm-sans-700.ttf */,
+				315085E34C827E604D49AC52 /* outfit-400.ttf */,
+				5DD87850BF15AD1B9A55B143 /* outfit-600.ttf */,
+				DE7D490012D11EAC44EA0173 /* outfit-700.ttf */,
+				F41BEBEF2CA96EE7B7F771A1 /* outfit-800.ttf */,
+				63AE78C2E145A7EADC93971A /* outfit-900.ttf */,
+			);
+			name = Fonts;
+			path = Resources/Fonts;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1EAF09DE660B15CC81568CC9 /* HoblyUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7C0A6C0A4DE4D1189DE509C7 /* Build configuration list for PBXNativeTarget "HoblyUITests" */;
+			buildPhases = (
+				0CB52C34DC9C20CACD69AE31 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				509171D6AEDF026BB7D60897 /* PBXTargetDependency */,
+			);
+			name = HoblyUITests;
+			packageProductDependencies = (
+			);
+			productName = HoblyUITests;
+			productReference = 0946C6D18D8235918A1AA5CA /* HoblyUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		D27C4691F4291AAF09C8DB57 /* Hobly */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 4B96C20BE1F47184F0B0B158 /* Build configuration list for PBXNativeTarget "Hobly" */;
@@ -84,6 +182,11 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					1EAF09DE660B15CC81568CC9 = {
+						DevelopmentTeam = GB838HH34B;
+						ProvisioningStyle = Automatic;
+						TestTargetID = D27C4691F4291AAF09C8DB57;
+					};
 					D27C4691F4291AAF09C8DB57 = {
 						DevelopmentTeam = GB838HH34B;
 						ProvisioningStyle = Automatic;
@@ -105,6 +208,7 @@
 			projectRoot = "";
 			targets = (
 				D27C4691F4291AAF09C8DB57 /* Hobly */,
+				1EAF09DE660B15CC81568CC9 /* HoblyUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -115,24 +219,72 @@
 			buildActionMask = 2147483647;
 			files = (
 				4B7D4E497B03857A5537DD5B /* Assets.xcassets in Resources */,
+				2A5A54194E6DFD322DDEFDC7 /* dm-sans-400.ttf in Resources */,
+				D50B154907D13C6170AE9112 /* dm-sans-500.ttf in Resources */,
+				3371891CF04EB8023FFD829A /* dm-sans-600.ttf in Resources */,
+				D61B0693549E37D33068D99F /* dm-sans-700.ttf in Resources */,
+				E1CFC2575A87C823913EB3BA /* outfit-400.ttf in Resources */,
+				C327D86F9B91DE6C51E5F6DF /* outfit-600.ttf in Resources */,
+				56C451C27F6BEDA3802D1C59 /* outfit-700.ttf in Resources */,
+				DEAC83A70C746487D790D3EC /* outfit-800.ttf in Resources */,
+				279B469BEDB920FAB59FCC93 /* outfit-900.ttf in Resources */,
+				0F59AC18DB64C634BC2B73DC /* seed-state.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		0CB52C34DC9C20CACD69AE31 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30B9392F564BBEC4F74FDF1C /* HoblyUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		35F0942F91258E3A3BE2E24E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B21DDF146285C8F718E340E1 /* AccountScreens.swift in Sources */,
+				E9DDE96749E44512068B9F9B /* ActivityAndCrewScreens.swift in Sources */,
 				CE97F80FF8F981C67ACA575A /* ContentView.swift in Sources */,
+				E1C766B4687E2549290A40A0 /* DashboardScreens.swift in Sources */,
+				1323F46095C7A7E6C5A3E973 /* ExploreScreens.swift in Sources */,
 				AAC40F24EBF35ACC6E69CA48 /* HoblyApp.swift in Sources */,
+				011832608F594593AD234739 /* HoblyData.swift in Sources */,
+				2166E553945ABA60FC3A1D9E /* HoblyStyle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		509171D6AEDF026BB7D60897 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D27C4691F4291AAF09C8DB57 /* Hobly */;
+			targetProxy = 6FF0C0FD5AC61F56B94D5BBC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		0FF6122DBD9FE5792317A274 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bogdandron.hobly.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Hobly;
+			};
+			name = Release;
+		};
 		15AC50F077ABE120CA4BE399 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -164,6 +316,22 @@
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		43237C306C1B5522D31BE127 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bogdandron.hobly.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Hobly;
 			};
 			name = Debug;
 		};
@@ -202,6 +370,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = GB838HH34B;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -215,6 +384,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -260,6 +430,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = GB838HH34B;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -279,6 +450,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -298,6 +470,15 @@
 			buildConfigurations = (
 				3E96494EFE67640276CAE906 /* Debug */,
 				15AC50F077ABE120CA4BE399 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7C0A6C0A4DE4D1189DE509C7 /* Build configuration list for PBXNativeTarget "HoblyUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				43237C306C1B5522D31BE127 /* Debug */,
+				0FF6122DBD9FE5792317A274 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

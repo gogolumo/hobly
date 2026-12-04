@@ -17,9 +17,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.1</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -28,7 +28,19 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Hobly connects to the preview running on your Mac.</string>
+	<string>Hobly connects to the local activity service running on your Mac.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>outfit-400.ttf</string>
+		<string>outfit-600.ttf</string>
+		<string>outfit-700.ttf</string>
+		<string>outfit-800.ttf</string>
+		<string>outfit-900.ttf</string>
+		<string>dm-sans-400.ttf</string>
+		<string>dm-sans-500.ttf</string>
+		<string>dm-sans-600.ttf</string>
+		<string>dm-sans-700.ttf</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

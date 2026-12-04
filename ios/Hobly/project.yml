@@ -6,6 +6,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.1"
+    CURRENT_PROJECT_VERSION: "2"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: GB838HH34B
 targets:
@@ -15,15 +17,29 @@ targets:
     sources:
       - path: Sources
       - path: Resources/Assets.xcassets
+      - path: Resources/Fonts
+      - path: Resources/seed-state.json
     info:
       path: Resources/Info.plist
       properties:
         CFBundleDisplayName: Hobly
+        CFBundleShortVersionString: "1.1"
+        CFBundleVersion: "2"
         LSRequiresIPhoneOS: true
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
-        NSLocalNetworkUsageDescription: Hobly connects to the preview running on your Mac.
+        NSLocalNetworkUsageDescription: Hobly connects to the local activity service running on your Mac.
         UIUserInterfaceStyle: Light
+        UIAppFonts:
+          - outfit-400.ttf
+          - outfit-600.ttf
+          - outfit-700.ttf
+          - outfit-800.ttf
+          - outfit-900.ttf
+          - dm-sans-400.ttf
+          - dm-sans-500.ttf
+          - dm-sans-600.ttf
+          - dm-sans-700.ttf
         UILaunchScreen:
           UIColorName: LaunchBackground
           UIImageName: LaunchIcon
@@ -35,3 +51,13 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1"
         SUPPORTS_MACCATALYST: NO
+  HoblyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Hobly
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bogdandron.hobly.uitests
