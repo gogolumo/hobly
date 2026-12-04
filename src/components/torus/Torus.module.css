@@ -33,6 +33,41 @@
 .root[data-ready="true"] .fallback {
   opacity: 0;
 }
+.accent { display: none; position: absolute; z-index: 3; pointer-events: none; }
+.root[data-season-accent="christmas"] .accent {
+  display: block; width: 20px; height: 19px; right: 20%; top: 20%;
+  border-radius: 38%; background: linear-gradient(130deg,#d05a7c,#670b31 70%);
+  transform: rotate(-18deg); box-shadow: 1px 3px 4px #39101e66;
+}
+.root[data-season-accent="christmas"] .accent::before,
+.root[data-season-accent="christmas"] .accent::after {
+  content: ""; position: absolute; top: -7px; width: 38px; height: 31px;
+  background: linear-gradient(135deg,#65102e,#a92753 58%,#d25275);
+  clip-path: polygon(0 8%,100% 0,100% 100%,0 92%,24% 50%);
+  box-shadow: inset 1px 2px 6px #f4a8ba88;
+}
+.root[data-season-accent="christmas"] .accent::before { right: 15px; transform: rotate(12deg); }
+.root[data-season-accent="christmas"] .accent::after { left: 15px; transform: scaleX(-1) rotate(12deg); }
+.root[data-season-accent="new-year"] .accent {
+  display: block; width: 30px; height: 30px; top: 14%; right: 19%;
+  background: #fff2c6; clip-path: polygon(50% 0,58% 40%,100% 50%,58% 60%,50% 100%,42% 60%,0 50%,42% 40%);
+  filter: drop-shadow(0 2px 4px #70441688);
+}
+.root[data-season-accent="better-together"] .accent {
+  display: block; width: 25px; height: 25px; top: 14%; right: 20%;
+  background: #ffb8d5; border-radius: 50%;
+  box-shadow: 18px 8px 0 -3px #dca4ff, 7px 19px 0 -7px #fff3ef;
+}
+.root[data-season-accent="spring"] .accent {
+  display: block; width: 26px; height: 13px; top: 17%; right: 18%;
+  background: #ffdfeb; border-radius: 100% 0 100% 0; transform: rotate(-25deg);
+  box-shadow: -25px 24px 0 -2px #fff4f6, 21px 13px 0 -4px #f5bbd5;
+}
+.root[data-season-accent="summer"] .accent {
+  display: block; width: 20px; height: 20px; top: 17%; right: 20%;
+  background: #ffe15a; border-radius: 50%;
+  box-shadow: 0 0 0 5px #ffe15a55, 0 0 16px #fff1a0;
+}
 @media (max-width: 1190px) {
   .root {
     width: 310px;

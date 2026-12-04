@@ -69,7 +69,7 @@ export function mountTorus(host: HTMLDivElement) {
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   const canvas = renderer.domElement;
   canvas.setAttribute("aria-hidden", "true");
   host.appendChild(canvas);
@@ -138,13 +138,30 @@ export function mountTorus(host: HTMLDivElement) {
   let lastTime = 0;
   let count = 0;
 
+  function onScreen() {
+    const bounds = host.getBoundingClientRect();
+    return (
+      bounds.bottom >= -50 &&
+      bounds.top <= window.innerHeight + 50 &&
+      bounds.right >= -50 &&
+      bounds.left <= window.innerWidth + 50
+    );
+  }
+
   function render() {
     renderer.render(scene, camera);
     host.dataset.frames = String(++count);
   }
   function draw(time: number) {
     frame = 0;
-    if (disposed || lost || !visible || document.hidden || motion.matches)
+    if (
+      disposed ||
+      lost ||
+      !visible ||
+      !onScreen() ||
+      document.hidden ||
+      motion.matches
+    )
       return;
     frame = requestAnimationFrame(draw);
     if (time - lastTime < 1000 / 30) return;
@@ -172,15 +189,23 @@ export function mountTorus(host: HTMLDivElement) {
       mesh.rotation.copy(pose);
       mesh.position.set(0, 0, 0);
       smoothPointer.set(0, 0);
-      if (!lost && !disposed) render();
-    } else if (visible && !document.hidden && !lost && !disposed) {
+      if (!lost && !disposed && visible && onScreen() && !document.hidden)
+        render();
+    } else if (
+      visible &&
+      onScreen() &&
+      !document.hidden &&
+      !lost &&
+      !disposed
+    ) {
       frame = requestAnimationFrame(draw);
     }
   }
   function resize() {
     const size = Math.max(1, host.clientWidth);
     renderer.setSize(size, size, false);
-    if (!lost && !disposed) render();
+    if (!lost && !disposed && visible && onScreen() && !document.hidden)
+      render();
   }
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(host);
