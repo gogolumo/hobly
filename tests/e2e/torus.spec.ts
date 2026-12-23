@@ -53,7 +53,7 @@ test("floating pauses for reduced motion and when the torus leaves the screen", 
   await page.waitForTimeout(300);
   expect(await torus.getAttribute("data-frames")).toBe(still);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.evaluate(() => scrollTo(0, 1400));
+  await page.evaluate(() => scrollTo({ top: 1400, behavior: "instant" }));
   await page.waitForTimeout(150);
   const hidden = await torus.getAttribute("data-frames");
   await page.waitForTimeout(300);
