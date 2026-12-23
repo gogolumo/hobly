@@ -53,6 +53,14 @@ import {
   blankCart,
 } from "@/lib/catalog";
 import { brusselsInput } from "@/lib/time";
+import {
+  nextBrusselsMidnight,
+  resolveSeason,
+  seasonalActivities,
+  seasons,
+  type SeasonId,
+  type SeasonMode,
+} from "@/lib/seasons";
 type Context = {
   state: AppState;
   cart: Cart;
@@ -61,6 +69,9 @@ type Context = {
   notify: (message: string) => void;
   busy: boolean;
   openCart: () => void;
+  seasonMode: SeasonMode;
+  setSeasonMode: (mode: SeasonMode) => void;
+  seasonId: SeasonId;
 };
 const AppContext = createContext<Context>(null!);
 export const useApp = () => useContext(AppContext);
@@ -160,15 +171,33 @@ function Modal({
     </dialog>
   );
 }
-export default function Hobly({ initial }: { initial: AppState }) {
+export default function Hobly({
+  initial,
+  initialSeason,
+}: {
+  initial: AppState;
+  initialSeason: { mode: SeasonMode; id: SeasonId; preview?: SeasonId };
+}) {
   const [state, setState] = useState(initial);
   const revision = useRef(0);
   const [cart, setCartValue] = useState<Cart>(blankCart);
   const [toast, setToast] = useState("");
   const [busy, setBusy] = useState(false);
   const [drawer, setDrawer] = useState(false);
+  const [seasonMode, updateSeasonMode] = useState(initialSeason.mode);
+  const [seasonNow, setSeasonNow] = useState(() => new Date());
+  const [seasonId, setSeasonId] = useState(initialSeason.id);
   const pathname = usePathname();
   const router = useRouter();
+  const setSeasonMode = useCallback(
+    (mode: SeasonMode) => {
+      updateSeasonMode(mode);
+      document.cookie = `hobly-season-mode=${mode}; Path=/; Max-Age=31536000; SameSite=Lax`;
+      setSeasonNow(new Date());
+      router.refresh();
+    },
+    [router],
+  );
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const notify = useCallback((message: string) => {
     setToast(message);
@@ -191,6 +220,34 @@ export default function Hobly({ initial }: { initial: AppState }) {
   }, []);
   useEffect(() => {
     setDrawer(false);
+  }, [pathname]);
+  useEffect(() => {
+    updateSeasonMode(initialSeason.mode);
+  }, [initialSeason.mode]);
+  useEffect(() => {
+    setSeasonId(resolveSeason(seasonNow, seasonMode, initialSeason.preview));
+  }, [seasonNow, seasonMode, initialSeason.preview]);
+  useEffect(() => {
+    if (pathname !== "/") return;
+    let timerId: ReturnType<typeof setTimeout>;
+    const update = () => {
+      const now = new Date();
+      setSeasonNow(now);
+      clearTimeout(timerId);
+      timerId = setTimeout(
+        update,
+        Math.max(1000, nextBrusselsMidnight(now) - now.getTime() + 100),
+      );
+    };
+    const visible = () => {
+      if (!document.hidden) update();
+    };
+    update();
+    document.addEventListener("visibilitychange", visible);
+    return () => {
+      clearTimeout(timerId);
+      document.removeEventListener("visibilitychange", visible);
+    };
   }, [pathname]);
   useEffect(() => {
     if (!initial.demo) return;
@@ -268,6 +325,9 @@ export default function Hobly({ initial }: { initial: AppState }) {
         notify,
         busy,
         openCart: () => setDrawer(true),
+        seasonMode,
+        setSeasonMode,
+        seasonId,
       }}
     >
       <a href="#main" className="skip-link">
@@ -334,7 +394,7 @@ export default function Hobly({ initial }: { initial: AppState }) {
   );
 }
 function Header({ hero = false }: { hero?: boolean }) {
-  const { state, cart } = useApp();
+  const { state, cart, seasonMode, setSeasonMode } = useApp();
   const [panel, setPanel] = useState<"search" | "menu" | null>(null);
   const router = useRouter();
   const { openCart } = useApp();
@@ -457,14 +517,50 @@ function Header({ hero = false }: { hero?: boolean }) {
               </Link>
             ))}
           </nav>
+          <div className="season-preferences" aria-label="Homepage appearance">
+            <p className="eyebrow">HOMEPAGE APPEARANCE</p>
+            <div className="season-mode-options">
+              {(["automatic", "classic"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={seasonMode === mode ? "selected" : ""}
+                  aria-pressed={seasonMode === mode}
+                  onClick={() => setSeasonMode(mode)}
+                >
+                  {mode === "automatic" ? "Automatic" : "Classic"}
+                </button>
+              ))}
+            </div>
+            <p className="season-mode-note">
+              Automatic follows the season in Antwerp.
+            </p>
+            {process.env.NODE_ENV !== "production" && (
+              <div className="season-preview-links">
+                <span>Local preview</span>
+                {(Object.keys(seasons) as SeasonId[]).map((id) => (
+                  <Link
+                    key={id}
+                    href={`/?seasonPreview=${id}`}
+                    onClick={() => setPanel(null)}
+                  >
+                    {seasons[id].label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </Modal>
       )}
     </>
   );
 }
 function Home() {
+  const { seasonId } = useApp();
+  const season = seasons[seasonId];
+  const seasonal = seasonId !== "default";
   return (
-    <div className="home">
+    <div className="home" data-season={seasonId}>
       <section className="hero">
         <Header hero />
         <div className="hero-scene" aria-hidden="true">
@@ -476,40 +572,80 @@ function Home() {
             ))}
           </div>
           <div className="hero-cloud" />
+          {seasonId === "christmas" && (
+            <img
+              className="season-garland"
+              src="/assets/seasons/christmas/garland.webp"
+              width="1400"
+              height="263"
+              alt=""
+            />
+          )}
+          {seasonal && <span className="season-scene-mark" />}
         </div>
         <div className="hero-brand" aria-hidden="true">
           <Brand big variant="cream" decorative />
         </div>
-        <img
-          className="hero-person"
-          src={asset("hero")}
-          alt="A joyful woman laughing in an orange knitted sweater"
-          width="1024"
-          height="1536"
-          fetchPriority="high"
-        />
+        {seasonal ? (
+          <div className="season-photo-frame">
+            <img
+              className="hero-person"
+              src={season.photo}
+              alt={season.photoAlt}
+              width="1536"
+              height="1024"
+              fetchPriority="high"
+            />
+          </div>
+        ) : (
+          <img
+            className="hero-person"
+            src={asset("hero")}
+            alt="A joyful woman laughing in an orange knitted sweater"
+            width="1024"
+            height="1536"
+            fetchPriority="high"
+          />
+        )}
         <div className="glass-shape glass-one" />
         <div className="glass-shape glass-two" />
-        <Torus />
+        <Torus season={seasonId} />
         <div className="hero-copy">
           <span className="hero-kicker">
-            <span /> BEGINNER-FRIENDLY ACTIVITIES IN ANTWERP
+            <span /> {season.eyebrow}
           </span>
           <h1>
-            Turn curiosity
-            <br />
-            into a hobby.
+            {seasonId === "new-year" ? (
+              <>
+                New Year,
+                <br />
+                New Hobby.
+              </>
+            ) : seasonId === "better-together" ? (
+              <>
+                Better Together.
+                <br />
+                Hobbies to share.
+              </>
+            ) : (
+              <>
+                Turn curiosity
+                <br />
+                into a hobby.
+              </>
+            )}
           </h1>
-          <p>
-            Discover new hobbies, book your first experience
-            <br className="desktop-break" /> and find people to share it with.
-          </p>
+          <p>{season.description}</p>
           <div className="hero-ctas">
-            <ButtonLink href="/bundles/build" variant="cream">
-              Try 3 hobbies <Arrow />
+            <ButtonLink href={season.primary.href} variant="cream">
+              {season.primary.label} <Arrow />
             </ButtonLink>
-            <ButtonLink href="/discover" variant="outline-light">
-              Explore hobbies <ArrowUpRight size={17} />
+            <ButtonLink
+              href={seasonal ? "/bundles/build" : "/discover"}
+              variant="outline-light"
+            >
+              {seasonal ? "Try 3 hobbies" : "Explore hobbies"}{" "}
+              <ArrowUpRight size={17} />
             </ButtonLink>
           </div>
         </div>
@@ -517,6 +653,7 @@ function Home() {
           <MapPin size={14} /> Antwerp, Belgium
         </div>
       </section>
+      {seasonId !== "default" && <SeasonalCollection id={seasonId} />}
       <HomeSections />
       <div className="benefits">
         <div>
@@ -3909,6 +4046,79 @@ function InfoPage({ name }: { name: string }) {
         </ButtonLink>
       </div>
     </div>
+  );
+}
+
+function SeasonalCollection({ id }: { id: Exclude<SeasonId, "default"> }) {
+  const { state } = useApp();
+  const activities = seasonalActivities(state, id, new Date());
+  const season = seasons[id];
+  const crew = id === "better-together";
+  return (
+    <section
+      className="seasonal-collection"
+      aria-labelledby="seasonal-collection-title"
+    >
+      <div className="seasonal-collection-heading">
+        <div>
+          <span className="eyebrow">A CURATED FIRST TRY</span>
+          <h2 id="seasonal-collection-title">{season.collection}</h2>
+          <p>{season.collectionNote}</p>
+        </div>
+        <Link className="text-link" href="/discover">
+          Explore all hobbies <Arrow />
+        </Link>
+      </div>
+      {activities.length > 0 && (
+        <div className="seasonal-activity-grid">
+          {activities.map((activity) => (
+            <Link
+              className="seasonal-activity"
+              key={activity.id}
+              href={`/activities/${activity.slug}`}
+            >
+              <div className="seasonal-activity-image">
+                <img
+                  src={asset(activity.image)}
+                  alt={activityImageAlt(activity)}
+                  width="500"
+                  height="380"
+                  loading="lazy"
+                />
+              </div>
+              <div className="seasonal-activity-content">
+                <span>
+                  {activity.hobby} · {activity.district}
+                </span>
+                <h3>{activity.title}</h3>
+                <div>
+                  <strong>From {money(activity.price)}</strong>
+                  <Arrow size={18} />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+      <div className="seasonal-promo">
+        <div>
+          <span className="eyebrow">
+            {crew
+              ? "GOOD THINGS ARE BETTER TOGETHER"
+              : "A LITTLE CURIOSITY GOES A LONG WAY"}
+          </span>
+          <h3>{crew ? "Find your people." : "Three hobbies. One bundle."}</h3>
+          <p>
+            {crew
+              ? "Try something new with a small local crew."
+              : `Try three different hobbies for ${money(pricing.discovery)}.`}
+          </p>
+        </div>
+        <ButtonLink href={crew ? "/crews" : "/bundles/build"} variant="cream">
+          {crew ? "Find your crew" : "Build your bundle"} <Arrow />
+        </ButtonLink>
+      </div>
+    </section>
   );
 }
 

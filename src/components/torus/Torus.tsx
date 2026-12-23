@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { SeasonId } from "@/lib/seasons";
 import styles from "./Torus.module.css";
 
 /** The still frame and WebGL scene use exactly the same mesh, UVs and camera. */
-export default function Torus() {
+export default function Torus({ season = "default" }: { season?: SeasonId }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let cancelled = false;
@@ -29,7 +30,7 @@ export default function Torus() {
   }, []);
 
   return (
-    <div ref={ref} className={styles.root} data-hobly-torus aria-hidden="true">
+    <div ref={ref} className={styles.root} data-hobly-torus data-season-accent={season} aria-hidden="true">
       <img
         className={styles.fallback}
         src="/assets/hobly-torus-3d.webp"
@@ -38,6 +39,7 @@ export default function Torus() {
         alt=""
         decoding="async"
       />
+      <span className={styles.accent} />
     </div>
   );
 }

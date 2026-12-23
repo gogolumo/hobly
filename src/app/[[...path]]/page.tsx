@@ -5,6 +5,12 @@ import { snapshot, currentUser } from "@/lib/service";
 import { seed } from "@/lib/seed";
 import Hobly from "@/components/Hobly";
 import { categories } from "@/lib/catalog";
+import {
+  isSeasonId,
+  parseSeasonMode,
+  resolveSeason,
+  type SeasonId,
+} from "@/lib/seasons";
 const titles: Record<string, string> = {
   discover: "Explore hobbies",
   search: "Find your next first try",
@@ -37,8 +43,10 @@ export async function generateMetadata({
 export const dynamic = "force-dynamic";
 export default async function Page({
   params,
+  searchParams,
 }: {
   params: Promise<{ path?: string[] }>;
+  searchParams: Promise<{ seasonPreview?: string | string[] }>;
 }) {
   const { path = [] } = await params;
   const root = path[0] || "";
@@ -81,7 +89,27 @@ export default async function Page({
     ].includes(root)
   )
     notFound();
-  const token = (await cookies()).get("hobly_session")?.value;
+  const cookieStore = await cookies();
+  const token = cookieStore.get("hobly_session")?.value;
+  const seasonMode = parseSeasonMode(
+    cookieStore.get("hobly-season-mode")?.value,
+  );
+  const query = await searchParams;
+  const requestedPreview =
+    root === "" && typeof query.seasonPreview === "string"
+      ? query.seasonPreview
+      : undefined;
+  if (
+    requestedPreview &&
+    (process.env.NODE_ENV === "production" || !isSeasonId(requestedPreview))
+  )
+    notFound();
+  const preview = requestedPreview as SeasonId | undefined;
+  const initialSeason = {
+    mode: seasonMode,
+    id: resolveSeason(new Date(), seasonMode, preview),
+    preview,
+  };
   const state = demoEnabled()
     ? await transact((db) => snapshot(db, currentUser(db, token)))
     : { ...snapshot(seed(), null), demo: false };
@@ -97,5 +125,5 @@ export default async function Page({
     !state.crews.some((c) => c.id === path[1])
   )
     notFound();
-  return <Hobly initial={state} />;
+  return <Hobly initial={state} initialSeason={initialSeason} />;
 }
